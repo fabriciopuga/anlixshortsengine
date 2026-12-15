@@ -162,7 +162,7 @@ for (const scene of timeline.scenes) {
       "-ss",
       sampleSec.toFixed(2),
       "-i",
-      outputPath: path.relative(REPO_ROOT, outputPath),
+      outputPath,
       "-frames:v",
       "1",
       "-q:v",
