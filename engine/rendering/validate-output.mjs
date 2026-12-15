@@ -65,7 +65,7 @@ const probeRaw = execFileSync(ffprobeBin, [
   "json",
   "-show_format",
   "-show_streams",
-  outputPath: path.relative(REPO_ROOT, outputPath),
+  outputPath,
 ]).toString("utf8");
 
 const probe = JSON.parse(probeRaw);
