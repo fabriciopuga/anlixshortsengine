@@ -1,0 +1,36 @@
+{
+  "brand": "Anlix",
+  "version": "1.0.0",
+  "families": {
+    "display": {
+      "primary": "Aeonik",
+      "fallback": "DM Sans",
+      "stack": "'Aeonik', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+      "weights": [500, 600, 700]
+    },
+    "body": {
+      "primary": "Aeonik",
+      "fallback": "DM Sans",
+      "stack": "'Aeonik', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+      "weights": [400, 500, 600]
+    },
+    "mono": {
+      "primary": "Aeonik Mono",
+      "fallback": "JetBrains Mono",
+      "stack": "'Aeonik Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace",
+      "weights": [400, 500, 600]
+    }
+  },
+  "scale": {
+    "heroTitle": { "fontSize": 66, "lineHeight": 1.08, "letterSpacing": "-0.025em", "fontWeight": 700 },
+    "sceneTitle": { "fontSize": 46, "lineHeight": 1.14, "letterSpacing": "-0.02em", "fontWeight": 700 },
+    "sectionHeading": { "fontSize": 34, "lineHeight": 1.2, "letterSpacing": "-0.015em", "fontWeight": 600 },
+    "subtitlePrimary": { "fontSize": 36, "lineHeight": 1.28, "letterSpacing": "-0.01em", "fontWeight": 600 },
+    "calloutLabel": { "fontSize": 24, "lineHeight": 1.25, "letterSpacing": "0em", "fontWeight": 600 },
+    "calloutValue": { "fontSize": 26, "lineHeight": 1.2, "letterSpacing": "-0.01em", "fontWeight": 700 },
+    "eyebrow": { "fontSize": 20, "lineHeight": 1.2, "letterSpacing": "0.1em", "fontWeight": 600, "textTransform": "uppercase" },
+    "caption": { "fontSize": 20, "lineHeight": 1.3, "letterSpacing": "0.02em", "fontWeight": 500 }
+  },
+  "notes": "Aeonik e Aeonik Mono são as famílias institucionais preferenciais. Quando os arquivos licenciados Aeonik não estiverem instalados localmente em brand/fonts, o motor carrega automaticamente DM Sans e JetBrains Mono via @remotion/google-fonts mantendo fidelidade geométrica."
+}
+

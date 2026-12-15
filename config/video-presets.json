@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "defaultPreset": "short-vertical-1080p",
+  "presets": {
+    "short-vertical-1080p": {
+      "label": "Short Vertical 9:16 (Full HD)",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "maxDurationSeconds": 60,
+      "targetDurationRangeSeconds": [45, 60],
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audioCodec": "aac",
+      "audioBitrate": "192k",
+      "crf": 18,
+      "safeZones": {
+        "top": 120,
+        "bottom": 220,
+        "left": 56,
+        "right": 56
+      }
+    },
+    "short-vertical-preview": {
+      "label": "Prévia Rápida 9:16 (540x960)",
+      "width": 1080,
+      "height": 1920,
+      "scale": 0.5,
+      "fps": 30,
+      "aspectRatio": "9:16",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audioCodec": "aac",
+      "crf": 24
+    }
+  }
+}
+

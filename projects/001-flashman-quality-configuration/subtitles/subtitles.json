@@ -1,0 +1,56 @@
+{
+  "projectId": "001-flashman-quality-configuration",
+  "language": "pt-BR",
+  "cues": [
+    {
+      "id": "sub-01",
+      "startSeconds": 5.2,
+      "endSeconds": 12.7,
+      "text": "Esses indicadores são apresentados no Flashman.",
+      "emphasis": "Flashman"
+    },
+    {
+      "id": "sub-02",
+      "startSeconds": 13.2,
+      "endSeconds": 17.3,
+      "text": "Mas onde esses parâmetros são configurados?",
+      "emphasis": "parâmetros"
+    },
+    {
+      "id": "sub-03",
+      "startSeconds": 17.5,
+      "endSeconds": 22.8,
+      "text": "Acesse o Flashboard pelo menu Apps.",
+      "emphasis": "Flashboard"
+    },
+    {
+      "id": "sub-04",
+      "startSeconds": 23.2,
+      "endSeconds": 31.8,
+      "text": "Dentro do Flashboard, acesse Configurações.",
+      "emphasis": "Configurações"
+    },
+    {
+      "id": "sub-05",
+      "startSeconds": 32.2,
+      "endSeconds": 41.8,
+      "text": "Aqui você define os limites utilizados na classificação dos indicadores de latência e perda.",
+      "emphasis": "latência e perda"
+    },
+    {
+      "id": "sub-06",
+      "startSeconds": 42.2,
+      "endSeconds": 47.4,
+      "text": "Em Sinal da PON, ajuste os limites de RX e TX.",
+      "emphasis": "Sinal da PON"
+    },
+    {
+      "id": "sub-07",
+      "startSeconds": 47.6,
+      "endSeconds": 51.8,
+      "text": "O Flashboard também centraliza outros parâmetros do ambiente.",
+      "emphasis": "Flashboard"
+    }
+  ]
+}
+

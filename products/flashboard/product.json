@@ -1,0 +1,12 @@
+{
+  "id": "flashboard",
+  "name": "Flashboard",
+  "category": "Indicadores NOC & Governança de Qualidade",
+  "summary": "Painel analítico e central de configuração dos parâmetros de qualidade utilizados na classificação de indicadores no ecossistema Anlix.",
+  "keyViews": [
+    "Menu lateral → Configurações → Gerenciar Configurações",
+    "Grupos: Latência & Perda, Sinal da PON, Nota da Qualidade do Wi-Fi, Descoberta de CPEs, Offline e Inativo, Uptime, Tarefas de Geração de CSV"
+  ],
+  "relatedProducts": ["flashman"]
+}
+

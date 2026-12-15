@@ -1,0 +1,27 @@
+{
+  "name": "anlix-shorts-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Biblioteca audiovisual reutilizável e motor de produção de Shorts técnicos da Universidade Anlix.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "build": "tsc --noEmit",
+    "render:001": "node engine/rendering/render-project.mjs projects/001-flashman-quality-configuration/project.json",
+    "render:001:preview": "node engine/rendering/render-project.mjs projects/001-flashman-quality-configuration/project.json --preview",
+    "validate:001": "node engine/rendering/validate-output.mjs projects/001-flashman-quality-configuration/project.json",
+    "sanitize:001": "python3 engine/screen-analysis/prepare_assets.py projects/001-flashman-quality-configuration/project.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.350",
+    "@remotion/google-fonts": "^4.0.350",
+    "@remotion/media-utils": "^4.0.350",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.350"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

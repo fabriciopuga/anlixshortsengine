@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "brand": "Universidade Anlix",
+  "rules": {
+    "maxDurationSeconds": 60,
+    "minDurationSeconds": 15,
+    "aspectRatio": "9:16",
+    "resolution": { "width": 1080, "height": 1920 },
+    "fps": 30,
+    "maxStaticCaptureSeconds": 3.0,
+    "forbidSimulatedCursorOnStaticCaptures": true,
+    "requireUiFidelity": true,
+    "requireSanitization": true,
+    "forbiddenExposedData": [
+      "passwords",
+      "credentials",
+      "admin_emails",
+      "customer_identifiers",
+      "mac_addresses",
+      "serial_numbers",
+      "unnecessary_ip_addresses"
+    ],
+    "discardLoginCapturesUnlessSanitized": true,
+    "subtitleRules": {
+      "maxCharsPerLine": 40,
+      "maxLines": 2,
+      "minDisplaySeconds": 1.6,
+      "mustSyncWithScenes": true
+    },
+    "qualityGates": [
+      "duration_within_limit",
+      "aspect_ratio_9_16",
+      "resolution_1080x1920",
+      "codec_h264_aac",
+      "subtitles_synced_and_legible",
+      "highlights_aligned_to_fields",
+      "no_invented_technical_info",
+      "brand_identity_consistent",
+      "no_sensitive_data_exposed",
+      "preview_reviewed_before_approval"
+    ]
+  }
+}
+

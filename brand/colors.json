@@ -1,0 +1,79 @@
+{
+  "brand": "Anlix",
+  "version": "1.0.0",
+  "palette": {
+    "fakeBlack": {
+      "name": "Fake Black",
+      "hex": "#181818",
+      "rgb": "rgb(24, 24, 24)",
+      "usage": "Fundo principal escuro, superfícies de alto contraste e base tipográfica sobre fundos claros"
+    },
+    "canopyGreen": {
+      "name": "Canopy Green",
+      "hex": "#2A4518",
+      "rgb": "rgb(42, 69, 24)",
+      "shades": {
+        "deep": "#1B2E10",
+        "dark": "#1F3412",
+        "base": "#2A4518"
+      },
+      "usage": "Fundo institucional premium, cartões estruturais e identidade de cabeçalhos"
+    },
+    "adaptiveGreen": {
+      "name": "Adaptive Green",
+      "hex": "#7CB316",
+      "rgb": "rgb(124, 179, 22)",
+      "shades": {
+        "dark": "#5E9010",
+        "base": "#7CB316",
+        "soft": "rgba(124, 179, 22, 0.14)"
+      },
+      "usage": "Cor de ação principal, bordas de destaque, progresso e sinalização positiva"
+    },
+    "lime": {
+      "name": "Lime",
+      "hex": "#BCC82E",
+      "rgb": "rgb(188, 200, 46)",
+      "shades": {
+        "base": "#BCC82E",
+        "accent": "#9FF690"
+      },
+      "usage": "Acentos técnicos sutis, indicadores de foco secundário e microdetalhes"
+    },
+    "pulseOrange": {
+      "name": "Pulse Orange",
+      "hex": "#FF9215",
+      "rgb": "rgb(255, 146, 21)",
+      "usage": "Alertas de atenção, callouts críticos e ênfase pontual em parâmetros"
+    },
+    "softSand": {
+      "name": "Soft Sand",
+      "hex": "#FAF7E8",
+      "rgb": "rgb(250, 247, 232)",
+      "shades": {
+        "light": "#FFFCED",
+        "base": "#FAF7E8",
+        "surface": "#EEE9D4"
+      },
+      "usage": "Tipografia clara de alto conforto visual, superfícies neutras claras e encerramentos"
+    }
+  },
+  "semantic": {
+    "backgroundDark": "#181818",
+    "backgroundInstitutional": "#1F3412",
+    "surfaceElevated": "#222621",
+    "surfaceCard": "#2A4518",
+    "textPrimaryDark": "#FAF7E8",
+    "textSecondaryDark": "rgba(250, 247, 232, 0.78)",
+    "textMutedDark": "rgba(250, 247, 232, 0.56)",
+    "textPrimaryLight": "#181818",
+    "textSecondaryLight": "#4D4D4D",
+    "highlightPrimary": "#7CB316",
+    "highlightSecondary": "#BCC82E",
+    "highlightAttention": "#FF9215",
+    "borderSubtleDark": "rgba(250, 247, 232, 0.14)",
+    "borderHighlight": "rgba(124, 179, 22, 0.85)",
+    "scrimDark": "rgba(24, 24, 24, 0.72)"
+  }
+}
+

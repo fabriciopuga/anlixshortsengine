@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@brand/*": ["brand/*"],
+      "@config/*": ["config/*"],
+      "@library/*": ["library/*"],
+      "@engine/*": ["engine/*"],
+      "@products/*": ["products/*"]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "library/**/*",
+    "engine/**/*",
+    "brand/**/*",
+    "config/**/*",
+    "projects/**/*.json"
+  ],
+  "exclude": ["node_modules", "dist"]
+}
+

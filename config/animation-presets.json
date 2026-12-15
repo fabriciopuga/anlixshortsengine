@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "ANIMATION-001": {
+      "id": "smart-zoom",
+      "name": "Smart Zoom",
+      "description": "Zoom progressivo focado em coordenadas normalizadas (0..1) com movimento contínuo de câmera digital.",
+      "defaults": {
+        "duration": 45,
+        "startScale": 1.0,
+        "scale": 1.65,
+        "driftScale": 0.05,
+        "easing": "easeInOut",
+        "focus": { "x": 0.5, "y": 0.5 }
+      }
+    },
+    "ANIMATION-002": {
+      "id": "highlight-box",
+      "name": "Highlight Box",
+      "description": "Destaque retangular com bordas arredondadas, preenchimento suave e pulso discreto.",
+      "defaults": {
+        "color": "#7CB316",
+        "borderWidth": 3,
+        "borderRadius": 12,
+        "fillOpacity": 0.14,
+        "pulse": true,
+        "enterDuration": 14,
+        "exitDuration": 10
+      }
+    },
+    "ANIMATION-003": {
+      "id": "spotlight-focus",
+      "name": "Spotlight Focus",
+      "description": "Escurece áreas secundárias preservando uma janela luminosa discreta sobre o elemento foco.",
+      "defaults": {
+        "dimOpacity": 0.62,
+        "borderRadius": 14,
+        "glowColor": "#7CB316",
+        "enterDuration": 18,
+        "padding": 8
+      }
+    },
+    "ANIMATION-004": {
+      "id": "text-reveal",
+      "name": "Text Reveal",
+      "description": "Revelação tipográfica limpa com máscara vertical ou slide-up amortecido.",
+      "defaults": {
+        "variant": "mask-up",
+        "duration": 18,
+        "staggerFrames": 4,
+        "distance": 28
+      }
+    },
+    "ANIMATION-005": {
+      "id": "smooth-transition",
+      "name": "Smooth Transition",
+      "description": "Transição suave entre cenas e capturas (crossfade com leve deslocamento de escala/eixo Y).",
+      "defaults": {
+        "type": "fade-slide",
+        "enterFrames": 14,
+        "exitFrames": 12,
+        "shiftPx": 24
+      }
+    },
+    "ANIMATION-006": {
+      "id": "callout-label",
+      "name": "Callout Label",
+      "description": "Cartão de anotação técnica com linha guia ou badge de valor exato conectado ao campo destacado.",
+      "defaults": {
+        "accentColor": "#7CB316",
+        "enterDuration": 15,
+        "position": "bottom"
+      }
+    },
+    "ANIMATION-007": {
+      "id": "background-blur",
+      "name": "Background Blur",
+      "description": "Desfoque seletivo das áreas secundárias mantendo a região alvo nítida.",
+      "defaults": {
+        "blurRadius": 6,
+        "dimOpacity": 0.35,
+        "enterDuration": 16
+      }
+    },
+    "ANIMATION-008": {
+      "id": "section-focus",
+      "name": "Section Focus",
+      "description": "Destaque sequencial para grupos e seções completas de formulários ou menus.",
+      "defaults": {
+        "accentColor": "#7CB316",
+        "dimOthers": true,
+        "dimOpacity": 0.45,
+        "enterDuration": 16
+      }
+    }
+  }
+}
+

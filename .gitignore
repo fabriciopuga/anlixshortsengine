@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build & Remotion artifacts
+dist/
+build/
+.remotion/
+out/
+
+# Rendered heavy media outputs & unsanitized raw captures (never commit unsanitized raw screens!)
+*.tmp.mp4
+projects/*/assets/raw/
+projects/*/output/*-draft.mp4
+projects/*/output/frames/
+projects/*/output/preview-frames/
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+

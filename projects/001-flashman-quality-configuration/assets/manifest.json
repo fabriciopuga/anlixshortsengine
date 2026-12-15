@@ -1,0 +1,107 @@
+{
+  "projectId": "001-flashman-quality-configuration",
+  "discardedAssets": [
+    {
+      "sourceLabel": "image(20261215-171142).webp",
+      "reason": "Tela de login descartada conforme diretriz de segurança (Parte 6): contém campo de e-mail administrativo e senha."
+    }
+  ],
+  "assets": [
+    {
+      "id": "flashman-qualidade-overview",
+      "filename": "01-flashman-qualidade-overview.png",
+      "publicSrc": "assets/001-flashman-quality-configuration/01-flashman-qualidade-overview.png",
+      "rawSize": [
+        511,
+        234
+      ],
+      "outputSize": [
+        1533,
+        702
+      ],
+      "aspectRatio": 2.1838,
+      "redactedRegionsCount": 3,
+      "sanitized": true
+    },
+    {
+      "id": "flashman-qualidade-detalhes",
+      "filename": "02-flashman-qualidade-detalhes.png",
+      "publicSrc": "assets/001-flashman-quality-configuration/02-flashman-qualidade-detalhes.png",
+      "rawSize": [
+        507,
+        234
+      ],
+      "outputSize": [
+        1521,
+        702
+      ],
+      "aspectRatio": 2.1667,
+      "redactedRegionsCount": 2,
+      "sanitized": true
+    },
+    {
+      "id": "manager-apps-flashboard",
+      "filename": "03-manager-apps-flashboard.png",
+      "publicSrc": "assets/001-flashman-quality-configuration/03-manager-apps-flashboard.png",
+      "rawSize": [
+        511,
+        234
+      ],
+      "outputSize": [
+        1533,
+        702
+      ],
+      "aspectRatio": 2.1838,
+      "redactedRegionsCount": 3,
+      "sanitized": true
+    },
+    {
+      "id": "flashboard-menu-configuracoes",
+      "filename": "04-flashboard-menu-configuracoes.png",
+      "publicSrc": "assets/001-flashman-quality-configuration/04-flashboard-menu-configuracoes.png",
+      "rawSize": [
+        370,
+        239
+      ],
+      "outputSize": [
+        1110,
+        717
+      ],
+      "aspectRatio": 1.5481,
+      "redactedRegionsCount": 1,
+      "sanitized": true
+    },
+    {
+      "id": "flashboard-config-latencia-pon",
+      "filename": "05-flashboard-config-latencia-pon.png",
+      "publicSrc": "assets/001-flashman-quality-configuration/05-flashboard-config-latencia-pon.png",
+      "rawSize": [
+        495,
+        236
+      ],
+      "outputSize": [
+        1485,
+        708
+      ],
+      "aspectRatio": 2.0975,
+      "redactedRegionsCount": 0,
+      "sanitized": true
+    },
+    {
+      "id": "flashboard-config-outros-grupos",
+      "filename": "06-flashboard-config-outros-grupos.png",
+      "publicSrc": "assets/001-flashman-quality-configuration/06-flashboard-config-outros-grupos.png",
+      "rawSize": [
+        477,
+        232
+      ],
+      "outputSize": [
+        1431,
+        696
+      ],
+      "aspectRatio": 2.056,
+      "redactedRegionsCount": 0,
+      "sanitized": true
+    }
+  ]
+}

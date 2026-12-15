@@ -1,0 +1,656 @@
+{
+  "projectId": "001-flashman-quality-configuration",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 59.5,
+  "audio": {
+    "bedSrc": "audio/anlix-corporate-bed.wav",
+    "volume": 0.24,
+    "enableTransitionCues": true
+  },
+  "scenes": [
+    {
+      "id": "scene-01-abertura",
+      "type": "intro",
+      "startSeconds": 0,
+      "endSeconds": 5,
+      "eyebrow": "UNIVERSIDADE ANLIX",
+      "category": "Tutorial Técnico",
+      "title": "ONDE CONFIGURAR OS PARÂMETROS DE QUALIDADE?",
+      "subtitle": "Flashman + Flashboard"
+    },
+    {
+      "id": "scene-02-contextualizacao",
+      "type": "tutorial",
+      "startSeconds": 5,
+      "endSeconds": 13,
+      "productLabel": "Flashman",
+      "stepTag": "Aba Qualidade",
+      "stepIndex": 1,
+      "totalSteps": 5,
+      "sceneKicker": "CONTEXTO NO FLASHMAN",
+      "sceneTitle": "Indicadores de qualidade da CPE",
+      "stageHeight": 585,
+      "calloutColumns": 2,
+      "captures": [
+        {
+          "src": "assets/001-flashman-quality-configuration/01-flashman-qualidade-overview.png",
+          "aspectRatio": 2.1838,
+          "screenLabel": "Flashman • CPE • Aba QUALIDADE",
+          "startFrame": 0,
+          "endFrame": 128,
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.42, "y": 0.60 },
+            "startScale": 1.0,
+            "scale": 1.18,
+            "driftScale": 0.04,
+            "duration": 42,
+            "delay": 4,
+            "easing": "easeInOut",
+            "panTo": { "x": 0.46, "y": 0.62 },
+            "panStartFrame": 48,
+            "panDuration": 62
+          },
+          "highlights": [
+            {
+              "id": "hl-wifi-semanal",
+              "rect": { "x": 0.078, "y": 0.455, "width": 0.142, "height": 0.320 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 10,
+              "startFrame": 12,
+              "endFrame": 124
+            },
+            {
+              "id": "hl-relatorios-diarios",
+              "rect": { "x": 0.252, "y": 0.455, "width": 0.720, "height": 0.295 },
+              "color": "#BCC82E",
+              "borderWidth": 2.5,
+              "borderRadius": 10,
+              "fillOpacity": 0.07,
+              "startFrame": 28,
+              "endFrame": 124
+            },
+            {
+              "id": "hl-latencia-perda-row",
+              "rect": { "x": 0.258, "y": 0.576, "width": 0.365, "height": 0.056 },
+              "color": "#FF9215",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 46,
+              "endFrame": 124
+            },
+            {
+              "id": "hl-sinal-pon-row",
+              "rect": { "x": 0.258, "y": 0.636, "width": 0.365, "height": 0.056 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 68,
+              "endFrame": 124
+            }
+          ]
+        },
+        {
+          "src": "assets/001-flashman-quality-configuration/02-flashman-qualidade-detalhes.png",
+          "aspectRatio": 2.1667,
+          "screenLabel": "Flashman • Detalhes dos Relatórios Diários",
+          "startFrame": 116,
+          "endFrame": 240,
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.50, "y": 0.56 },
+            "startScale": 1.04,
+            "scale": 1.24,
+            "driftScale": 0.04,
+            "duration": 38,
+            "delay": 0,
+            "easing": "easeInOut",
+            "panTo": { "x": 0.52, "y": 0.76 },
+            "panStartFrame": 44,
+            "panDuration": 68
+          },
+          "highlights": [
+            {
+              "id": "hl-detalhes-latencia",
+              "rect": { "x": 0.262, "y": 0.468, "width": 0.708, "height": 0.250 },
+              "color": "#FF9215",
+              "borderWidth": 3,
+              "borderRadius": 10,
+              "startFrame": 10,
+              "endFrame": 80
+            },
+            {
+              "id": "hl-detalhes-pon",
+              "rect": { "x": 0.262, "y": 0.742, "width": 0.708, "height": 0.238 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 10,
+              "startFrame": 56,
+              "endFrame": 124
+            }
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c2-wifi",
+          "label": "Relatório semanal de Wi-Fi",
+          "value": "99/100",
+          "status": "good",
+          "startFrame": 14,
+          "endFrame": 240
+        },
+        {
+          "id": "c2-diarios",
+          "label": "Últimos relatórios diários",
+          "detail": "Classificação de qualidade",
+          "status": "neutral",
+          "startFrame": 30,
+          "endFrame": 240
+        },
+        {
+          "id": "c2-latencia",
+          "label": "Latência e perda",
+          "detail": "Limites de desempenho",
+          "status": "bad",
+          "startFrame": 50,
+          "endFrame": 240
+        },
+        {
+          "id": "c2-pon",
+          "label": "Sinal da PON",
+          "detail": "Recepção (RX) e Transmissão (TX)",
+          "status": "good",
+          "startFrame": 72,
+          "endFrame": 240
+        }
+      ]
+    },
+    {
+      "id": "scene-03-localizacao-flashboard",
+      "type": "tutorial",
+      "startSeconds": 13,
+      "endSeconds": 23,
+      "productLabel": "Manager • Apps",
+      "stepTag": "Acesso ao Flashboard",
+      "stepIndex": 2,
+      "totalSteps": 5,
+      "sceneKicker": "ONDE AJUSTAR OS LIMITES",
+      "sceneTitle": "Acesse o Flashboard pelo menu Apps",
+      "stageHeight": 740,
+      "calloutColumns": 1,
+      "captures": [
+        {
+          "src": "assets/001-flashman-quality-configuration/03-manager-apps-flashboard.png",
+          "aspectRatio": 2.1838,
+          "screenLabel": "Anlix Manager • Menu Apps",
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.16, "y": 0.28 },
+            "startScale": 1.0,
+            "scale": 2.35,
+            "driftScale": 0.05,
+            "duration": 68,
+            "delay": 28,
+            "easing": "easeInOut",
+            "panTo": { "x": 0.118, "y": 0.302 },
+            "panStartFrame": 110,
+            "panDuration": 70
+          },
+          "blurs": [
+            {
+              "rect": { "x": 0.074, "y": 0.088, "width": 0.218, "height": 0.425 },
+              "blurRadius": 4,
+              "dimOpacity": 0.28,
+              "startFrame": 24,
+              "endFrame": 122,
+              "enterDuration": 16
+            }
+          ],
+          "spotlights": [
+            {
+              "rect": { "x": 0.088, "y": 0.240, "width": 0.059, "height": 0.124 },
+              "dimOpacity": 0.65,
+              "borderRadius": 12,
+              "glowColor": "#7CB316",
+              "padding": 0.005,
+              "startFrame": 102,
+              "endFrame": 298,
+              "enterDuration": 18
+            }
+          ],
+          "highlights": [
+            {
+              "id": "hl-card-flashboard",
+              "rect": { "x": 0.088, "y": 0.240, "width": 0.059, "height": 0.124 },
+              "color": "#BCC82E",
+              "borderWidth": 2.5,
+              "borderRadius": 10,
+              "fillOpacity": 0.12,
+              "startFrame": 118,
+              "endFrame": 298
+            }
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c3-menu-apps",
+          "label": "Menu Apps no topo do Manager",
+          "detail": "Central de aplicações do ecossistema Anlix",
+          "status": "neutral",
+          "startFrame": 24,
+          "endFrame": 300
+        },
+        {
+          "id": "c3-flashboard-card",
+          "label": "Card Flashboard",
+          "detail": "Onde ficam os parâmetros de qualidade da operação",
+          "value": "Flashboard",
+          "status": "good",
+          "startFrame": 115,
+          "endFrame": 300
+        }
+      ]
+    },
+    {
+      "id": "scene-04-acesso-configuracoes",
+      "type": "tutorial",
+      "startSeconds": 23,
+      "endSeconds": 32,
+      "productLabel": "Flashboard",
+      "stepTag": "Configurações",
+      "stepIndex": 3,
+      "totalSteps": 5,
+      "sceneKicker": "NAVEGAÇÃO NO FLASHBOARD",
+      "sceneTitle": "Menu lateral → Gerenciar Configurações",
+      "stageHeight": 740,
+      "calloutColumns": 1,
+      "captures": [
+        {
+          "src": "assets/001-flashman-quality-configuration/04-flashboard-menu-configuracoes.png",
+          "aspectRatio": 1.5481,
+          "screenLabel": "Flashboard • Menu Lateral",
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.13, "y": 0.72 },
+            "startScale": 1.0,
+            "scale": 2.05,
+            "driftScale": 0.05,
+            "duration": 52,
+            "delay": 10,
+            "easing": "easeInOut",
+            "panTo": { "x": 0.11, "y": 0.84 },
+            "panStartFrame": 80,
+            "panDuration": 65
+          },
+          "spotlights": [
+            {
+              "rect": { "x": 0.004, "y": 0.742, "width": 0.214, "height": 0.168 },
+              "dimOpacity": 0.58,
+              "borderRadius": 10,
+              "glowColor": "#7CB316",
+              "padding": 0.004,
+              "startFrame": 36,
+              "endFrame": 268,
+              "enterDuration": 16
+            }
+          ],
+          "highlights": [
+            {
+              "id": "hl-config-section",
+              "rect": { "x": 0.006, "y": 0.748, "width": 0.208, "height": 0.056 },
+              "color": "#BCC82E",
+              "borderWidth": 2.5,
+              "borderRadius": 8,
+              "startFrame": 44,
+              "endFrame": 268
+            },
+            {
+              "id": "hl-gerenciar-config",
+              "rect": { "x": 0.006, "y": 0.850, "width": 0.208, "height": 0.056 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 95,
+              "endFrame": 268
+            }
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c4-caminho",
+          "label": "Caminho no menu lateral",
+          "detail": "Configurações → Gerenciar Configurações",
+          "value": "Configurações",
+          "status": "good",
+          "startFrame": 42,
+          "endFrame": 270
+        },
+        {
+          "id": "c4-subitem",
+          "label": "Gerenciar Configurações",
+          "detail": "Abre a tela central de limites utilizados nos indicadores",
+          "status": "medium",
+          "startFrame": 95,
+          "endFrame": 270
+        }
+      ]
+    },
+    {
+      "id": "scene-05-latencia-e-perda",
+      "type": "tutorial",
+      "startSeconds": 32,
+      "endSeconds": 42,
+      "productLabel": "Flashboard",
+      "stepTag": "Latência & Perda",
+      "stepIndex": 4,
+      "totalSteps": 5,
+      "sceneKicker": "GRUPO: LATÊNCIA & PERDA",
+      "sceneTitle": "Limites de latência e perda de pacotes",
+      "stageHeight": 540,
+      "calloutColumns": 2,
+      "captures": [
+        {
+          "src": "assets/001-flashman-quality-configuration/05-flashboard-config-latencia-pon.png",
+          "aspectRatio": 2.0975,
+          "screenLabel": "Flashboard • Configurações • Latência & Perda",
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.50, "y": 0.165 },
+            "startScale": 1.0,
+            "scale": 1.06,
+            "driftScale": 0.03,
+            "duration": 42,
+            "delay": 6,
+            "easing": "easeInOut"
+          },
+          "blurs": [
+            {
+              "rect": { "x": 0.012, "y": 0.060, "width": 0.976, "height": 0.295 },
+              "blurRadius": 4.5,
+              "dimOpacity": 0.36,
+              "startFrame": 14,
+              "endFrame": 298,
+              "enterDuration": 16
+            }
+          ],
+          "highlights": [
+            {
+              "id": "hl-latencia-boa",
+              "rect": { "x": 0.022, "y": 0.088, "width": 0.472, "height": 0.060 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 30,
+              "endFrame": 298
+            },
+            {
+              "id": "hl-latencia-media",
+              "rect": { "x": 0.502, "y": 0.088, "width": 0.470, "height": 0.060 },
+              "color": "#BCC82E",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 78,
+              "endFrame": 298
+            },
+            {
+              "id": "hl-perda-boa",
+              "rect": { "x": 0.022, "y": 0.153, "width": 0.472, "height": 0.060 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 128,
+              "endFrame": 298
+            },
+            {
+              "id": "hl-perda-media",
+              "rect": { "x": 0.502, "y": 0.153, "width": 0.470, "height": 0.060 },
+              "color": "#FF9215",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 176,
+              "endFrame": 298
+            }
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c5-lat-boa",
+          "label": "Latência boa (limite sup.)",
+          "value": "5 ms",
+          "status": "good",
+          "startFrame": 30,
+          "endFrame": 300
+        },
+        {
+          "id": "c5-lat-media",
+          "label": "Latência média (limite sup.)",
+          "value": "10 ms",
+          "status": "medium",
+          "startFrame": 78,
+          "endFrame": 300
+        },
+        {
+          "id": "c5-perda-boa",
+          "label": "Perda boa (limite sup.)",
+          "value": "1%",
+          "status": "good",
+          "startFrame": 128,
+          "endFrame": 300
+        },
+        {
+          "id": "c5-perda-media",
+          "label": "Perda média (limite sup.)",
+          "value": "2%",
+          "status": "bad",
+          "startFrame": 176,
+          "endFrame": 300
+        }
+      ]
+    },
+    {
+      "id": "scene-06-sinal-pon-e-demais",
+      "type": "tutorial",
+      "startSeconds": 42,
+      "endSeconds": 52,
+      "productLabel": "Flashboard",
+      "stepTag": "Sinal da PON e Outros",
+      "stepIndex": 5,
+      "totalSteps": 5,
+      "sceneKicker": "SINAL DA PON & DEMAIS GRUPOS",
+      "sceneTitle": "Sinal óptico e parâmetros do ambiente",
+      "stageHeight": 540,
+      "calloutColumns": 2,
+      "captures": [
+        {
+          "src": "assets/001-flashman-quality-configuration/05-flashboard-config-latencia-pon.png",
+          "aspectRatio": 2.0975,
+          "screenLabel": "Flashboard • Configurações • Sinal da PON",
+          "startFrame": 0,
+          "endFrame": 176,
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.50, "y": 0.455 },
+            "startScale": 1.0,
+            "scale": 1.06,
+            "driftScale": 0.03,
+            "duration": 34,
+            "delay": 0,
+            "easing": "easeInOut"
+          },
+          "blurs": [
+            {
+              "rect": { "x": 0.012, "y": 0.372, "width": 0.976, "height": 0.300 },
+              "blurRadius": 4.5,
+              "dimOpacity": 0.36,
+              "startFrame": 8,
+              "endFrame": 170,
+              "enterDuration": 14
+            }
+          ],
+          "highlights": [
+            {
+              "id": "hl-rx-bom",
+              "rect": { "x": 0.022, "y": 0.394, "width": 0.472, "height": 0.058 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 18,
+              "endFrame": 172
+            },
+            {
+              "id": "hl-rx-ruim",
+              "rect": { "x": 0.502, "y": 0.394, "width": 0.470, "height": 0.058 },
+              "color": "#FF9215",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 50,
+              "endFrame": 172
+            },
+            {
+              "id": "hl-tx-bom",
+              "rect": { "x": 0.022, "y": 0.459, "width": 0.472, "height": 0.058 },
+              "color": "#7CB316",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 82,
+              "endFrame": 172
+            },
+            {
+              "id": "hl-tx-ruim",
+              "rect": { "x": 0.502, "y": 0.459, "width": 0.470, "height": 0.058 },
+              "color": "#FF9215",
+              "borderWidth": 3,
+              "borderRadius": 8,
+              "startFrame": 114,
+              "endFrame": 172
+            }
+          ]
+        },
+        {
+          "src": "assets/001-flashman-quality-configuration/06-flashboard-config-outros-grupos.png",
+          "aspectRatio": 2.056,
+          "screenLabel": "Flashboard • Configurações • Outros Grupos",
+          "startFrame": 168,
+          "endFrame": 300,
+          "zoom": {
+            "animation": "smart-zoom",
+            "focus": { "x": 0.50, "y": 0.65 },
+            "startScale": 1.0,
+            "scale": 1.08,
+            "driftScale": 0.03,
+            "duration": 34,
+            "delay": 0,
+            "easing": "easeInOut",
+            "panTo": { "x": 0.50, "y": 0.85 },
+            "panStartFrame": 28,
+            "panDuration": 88
+          },
+          "sections": [
+            {
+              "id": "sec-wifi-nota",
+              "title": "Nota da Qualidade do Wi-Fi",
+              "rect": { "x": 0.012, "y": 0.515, "width": 0.976, "height": 0.136 },
+              "startFrame": 12,
+              "endFrame": 40,
+              "accentColor": "#7CB316"
+            },
+            {
+              "id": "sec-descoberta",
+              "title": "Descoberta de CPEs",
+              "rect": { "x": 0.012, "y": 0.658, "width": 0.976, "height": 0.080 },
+              "startFrame": 38,
+              "endFrame": 64,
+              "accentColor": "#BCC82E"
+            },
+            {
+              "id": "sec-offline",
+              "title": "Offline e Inativo",
+              "rect": { "x": 0.012, "y": 0.742, "width": 0.976, "height": 0.080 },
+              "startFrame": 62,
+              "endFrame": 88,
+              "accentColor": "#FF9215"
+            },
+            {
+              "id": "sec-uptime",
+              "title": "Uptime",
+              "rect": { "x": 0.012, "y": 0.826, "width": 0.976, "height": 0.080 },
+              "startFrame": 86,
+              "endFrame": 110,
+              "accentColor": "#7CB316"
+            },
+            {
+              "id": "sec-csv",
+              "title": "Tarefas de Geração de CSV",
+              "rect": { "x": 0.012, "y": 0.908, "width": 0.976, "height": 0.084 },
+              "startFrame": 108,
+              "endFrame": 132,
+              "accentColor": "#BCC82E"
+            }
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c6-rx-bom",
+          "label": "Valor de RX bom",
+          "value": "-23 dB",
+          "status": "good",
+          "startFrame": 18,
+          "endFrame": 170
+        },
+        {
+          "id": "c6-rx-ruim",
+          "label": "Valor de RX ruim",
+          "value": "-26 dB",
+          "status": "bad",
+          "startFrame": 50,
+          "endFrame": 170
+        },
+        {
+          "id": "c6-tx-bom",
+          "label": "Valor de TX bom",
+          "value": "0 dB",
+          "status": "good",
+          "startFrame": 82,
+          "endFrame": 170
+        },
+        {
+          "id": "c6-tx-ruim",
+          "label": "Valor de TX ruim",
+          "value": "-1 dB",
+          "status": "bad",
+          "startFrame": 114,
+          "endFrame": 170
+        }
+      ],
+      "groupChips": [
+        { "label": "Nota da Qualidade do Wi-Fi", "startFrame": 176, "activeUntil": 208 },
+        { "label": "Descoberta de CPEs", "startFrame": 204, "activeUntil": 232 },
+        { "label": "Offline e Inativo", "startFrame": 228, "activeUntil": 256 },
+        { "label": "Uptime", "startFrame": 252, "activeUntil": 278 },
+        { "label": "Tarefas de Geração de CSV", "startFrame": 274, "activeUntil": 300 }
+      ]
+    },
+    {
+      "id": "scene-07-encerramento",
+      "type": "outro",
+      "startSeconds": 52,
+      "endSeconds": 59.5,
+      "productsLabel": "Flashman + Flashboard",
+      "lines": [
+        "Configure no Flashboard.",
+        "Acompanhe os resultados no Flashman."
+      ],
+      "signature": "Universidade Anlix",
+      "tagline": "Conhecimento técnico para operação de provedores"
+    }
+  ]
+}
+

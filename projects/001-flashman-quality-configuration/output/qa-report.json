@@ -1,0 +1,92 @@
+{
+  "projectId": "001-flashman-quality-configuration",
+  "validatedAt": "2026-12-15T17:41:59.012Z",
+  "outputPath": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/001-flashman-quality-configuration.mp4",
+  "fileSizeBytes": 12598312,
+  "durationSeconds": 59.52,
+  "allChecksPassed": true,
+  "checks": [
+    {
+      "name": "duration_within_60s",
+      "passed": true,
+      "details": "59.52s (alvo: 50–60s)"
+    },
+    {
+      "name": "resolution_1080x1920",
+      "passed": true,
+      "details": "1080x1920"
+    },
+    {
+      "name": "aspect_ratio_9_16",
+      "passed": true,
+      "details": "0.5625 (9:16 = 0.5625)"
+    },
+    {
+      "name": "video_codec_h264",
+      "passed": true,
+      "details": "codec=h264, pix_fmt=yuvj420p"
+    },
+    {
+      "name": "audio_codec_aac",
+      "passed": true,
+      "details": "codec=aac, sample_rate=48000"
+    },
+    {
+      "name": "subtitles_synced",
+      "passed": true,
+      "details": "7 legendas sincronizadas sem sobreposição"
+    },
+    {
+      "name": "privacy_sanitization",
+      "passed": true,
+      "details": "assets_sanitized=6, login_discarded=true"
+    }
+  ],
+  "reviewFrames": [
+    {
+      "sceneId": "scene-01-abertura",
+      "timestampSeconds": 2.75,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-01-abertura.png"
+    },
+    {
+      "sceneId": "scene-02-contextualizacao",
+      "timestampSeconds": 9.4,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-02-contextualizacao.png"
+    },
+    {
+      "sceneId": "scene-03-localizacao-flashboard",
+      "timestampSeconds": 18.5,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-03-localizacao-flashboard.png"
+    },
+    {
+      "sceneId": "scene-04-acesso-configuracoes",
+      "timestampSeconds": 27.95,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-04-acesso-configuracoes.png"
+    },
+    {
+      "sceneId": "scene-05-latencia-e-perda",
+      "timestampSeconds": 37.5,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-05-latencia-e-perda.png"
+    },
+    {
+      "sceneId": "scene-06-sinal-pon-e-demais",
+      "timestampSeconds": 47.5,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-06-sinal-pon-e-demais.png"
+    },
+    {
+      "sceneId": "scene-07-encerramento",
+      "timestampSeconds": 56.13,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-07-encerramento.png"
+    },
+    {
+      "sceneId": "scene-05-perda",
+      "timestampSeconds": 39.2,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-05-perda.png"
+    },
+    {
+      "sceneId": "scene-06-outros-grupos",
+      "timestampSeconds": 49,
+      "file": "/home/fabricio/.gemini/antigravity/scratch/anlix-shorts-engine/projects/001-flashman-quality-configuration/output/qa-frames/scene-06-outros-grupos.png"
+    }
+  ]
+}

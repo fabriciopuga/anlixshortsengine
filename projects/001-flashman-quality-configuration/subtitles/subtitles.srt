@@ -1,0 +1,28 @@
+1
+00:00:05,200 --> 00:00:12,700
+Esses indicadores são apresentados no Flashman.
+
+2
+00:00:13,200 --> 00:00:17,300
+Mas onde esses parâmetros são configurados?
+
+3
+00:00:17,500 --> 00:00:22,800
+Acesse o Flashboard pelo menu Apps.
+
+4
+00:00:23,200 --> 00:00:31,800
+Dentro do Flashboard, acesse Configurações.
+
+5
+00:00:32,200 --> 00:00:41,800
+Aqui você define os limites utilizados na classificação dos indicadores de latência e perda.
+
+6
+00:00:42,200 --> 00:00:47,400
+Em Sinal da PON, ajuste os limites de RX e TX.
+
+7
+00:00:47,600 --> 00:00:51,800
+O Flashboard também centraliza outros parâmetros do ambiente.
+

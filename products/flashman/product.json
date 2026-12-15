@@ -1,0 +1,13 @@
+{
+  "id": "flashman",
+  "name": "Flashman",
+  "category": "ACS / Gerenciamento de CPEs",
+  "summary": "Plataforma de gestão remota de roteadores, ONTs e CPEs via TR-069/TR-369 para provedores de internet.",
+  "keyViews": [
+    "Lista de CPEs (Online, Instável, Offline)",
+    "Aba QUALIDADE (Relatório semanal de Wi-Fi, Últimos relatórios diários, Latência & Perda, Sinal da PON, Tempo ligado)",
+    "Menu Apps do Manager"
+  ],
+  "relatedProducts": ["flashboard", "flashmany", "flashprov", "flashaudit", "acs-avancado"]
+}
+
