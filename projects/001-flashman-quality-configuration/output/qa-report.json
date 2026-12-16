@@ -1,15 +1,16 @@
 {
   "projectId": "001-flashman-quality-configuration",
-  "validatedAt": "2026-12-15T17:52:23.634Z",
+  "format": "9:16",
+  "validatedAt": "2026-12-16T14:00:27.188Z",
   "outputPath": "projects/001-flashman-quality-configuration/output/001-flashman-quality-configuration.mp4",
-  "fileSizeBytes": 12598312,
-  "durationSeconds": 59.52,
+  "fileSizeBytes": 54484121,
+  "durationSeconds": 59.008,
   "allChecksPassed": true,
   "checks": [
     {
       "name": "duration_within_60s",
       "passed": true,
-      "details": "59.52s (alvo: 50–60s)"
+      "details": "59.01s (alvo: 50–60s)"
     },
     {
       "name": "resolution_1080x1920",
@@ -24,7 +25,12 @@
     {
       "name": "video_codec_h264",
       "passed": true,
-      "details": "codec=h264, pix_fmt=yuvj420p"
+      "details": "codec=h264, pix_fmt=yuv420p"
+    },
+    {
+      "name": "video_bitrate_high_quality",
+      "passed": true,
+      "details": "7.19 Mbps (render target: 16 Mbps / PNG -> H.264 VBR com saturação visual em fundo corporativo estático)"
     },
     {
       "name": "audio_codec_aac",
@@ -32,9 +38,14 @@
       "details": "codec=aac, sample_rate=48000"
     },
     {
+      "name": "audio_standard_bpm_and_peak",
+      "passed": true,
+      "details": "bpm=90 (85–95), truePeak=-4.41 dBFS, rms=-16.34 dBFS, clipping=false"
+    },
+    {
       "name": "subtitles_synced",
       "passed": true,
-      "details": "7 legendas sincronizadas sem sobreposição"
+      "details": "8 legendas sincronizadas sem sobreposição"
     },
     {
       "name": "privacy_sanitization",
@@ -45,37 +56,37 @@
   "reviewFrames": [
     {
       "sceneId": "scene-01-abertura",
-      "timestampSeconds": 2.75,
+      "timestampSeconds": 2.31,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-01-abertura.png"
     },
     {
-      "sceneId": "scene-02-contextualizacao",
-      "timestampSeconds": 9.4,
-      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-02-contextualizacao.png"
+      "sceneId": "scene-02-origem-dados-qualidade",
+      "timestampSeconds": 10.14,
+      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-02-origem-dados-qualidade.png"
     },
     {
-      "sceneId": "scene-03-localizacao-flashboard",
-      "timestampSeconds": 18.5,
-      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-03-localizacao-flashboard.png"
+      "sceneId": "scene-03-acesso-flashboard-apps",
+      "timestampSeconds": 19.4,
+      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-03-acesso-flashboard-apps.png"
     },
     {
-      "sceneId": "scene-04-acesso-configuracoes",
-      "timestampSeconds": 27.95,
-      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-04-acesso-configuracoes.png"
+      "sceneId": "scene-04-menu-gerenciar-configuracoes",
+      "timestampSeconds": 27.68,
+      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-04-menu-gerenciar-configuracoes.png"
     },
     {
-      "sceneId": "scene-05-latencia-e-perda",
-      "timestampSeconds": 37.5,
-      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-05-latencia-e-perda.png"
+      "sceneId": "scene-05-editar-latencia-e-perda",
+      "timestampSeconds": 37.55,
+      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-05-editar-latencia-e-perda.png"
     },
     {
-      "sceneId": "scene-06-sinal-pon-e-demais",
-      "timestampSeconds": 47.5,
-      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-06-sinal-pon-e-demais.png"
+      "sceneId": "scene-06-sinal-pon-grupos-e-salvar",
+      "timestampSeconds": 48.27,
+      "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-06-sinal-pon-grupos-e-salvar.png"
     },
     {
       "sceneId": "scene-07-encerramento",
-      "timestampSeconds": 56.13,
+      "timestampSeconds": 56.3,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames/scene-07-encerramento.png"
     },
     {

@@ -1,24 +1,36 @@
-# Storyboard — 001: Onde Configurar os Parâmetros de Qualidade do Flashman?
+# Storyboard — 001: De onde vem os dados e como editar os parâmetros da aba QUALIDADE?
 
-- **Produtos**: Flashman + Flashboard
-- **Categoria**: Tutorial técnico / Dúvida frequente
-- **Formato**: Vertical 9:16 • 1080×1920 • 30 fps • MP4 (H.264 + AAC)
-- **Duração**: 59,5 segundos
-- **Mensagem central**: Os parâmetros são configurados no Flashboard, dentro da seção Configurações. O Flashman apresenta os indicadores de qualidade utilizando os limites estabelecidos nessas configurações.
+- **Produtos**: `Manager (Flashman)` + `Relatórios (Flashboard)`
+- **Duração**: `59.0s` (0–1770 frames @ 30 FPS)
+- **Formatos**: `9:16` (`1080×1920`) e `16:9` (`1920×1080`), MP4 H.264 (`yuv420p`) + AAC 192 kbps
+- **Padrão Visual**: Capturas PNG nativas com super-resolução 2.0x (~4K), zero texto/badge sobre os campos reais, **máximo 1 destaque ativo por elemento (sem dupla circulação)** e **nenhuma sugestão numérica de parâmetros** (valores pertencem exclusivamente à operação do cliente).
 
-| Cena | Tempo | Template / Componentes | Captura Sanitizada | Texto / Legenda |
-|---|---|---|---|---|
-| 1. Abertura | 0–5s | `IntroScene`, `TextReveal`, `SmoothTransition` | Institucional Anlix | "ONDE CONFIGURAR OS PARÂMETROS DE QUALIDADE?" / "Flashman + Flashboard" |
-| 2. Contextualização | 5–13s | `TutorialScene`, `SmartZoom`, `HighlightBox`, `CalloutLabel` | `01-flashman-qualidade-overview.png` → `02-flashman-qualidade-detalhes.png` | "Esses indicadores são apresentados no Flashman." |
-| 3. Localização do Flashboard | 13–23s | `TutorialScene`, `SmartZoom`, `BackgroundBlur`, `SpotlightFocus`, `HighlightBox` | `03-manager-apps-flashboard.png` | "Mas onde esses parâmetros são configurados?" → "Acesse o Flashboard pelo menu Apps." |
-| 4. Acesso às Configurações | 23–32s | `TutorialScene`, `SmartZoom`, `SpotlightFocus`, `HighlightBox`, `CalloutLabel` | `04-flashboard-menu-configuracoes.png` | "Dentro do Flashboard, acesse Configurações." |
-| 5. Latência e Perda | 32–42s | `TutorialScene`, `SmartZoom`, `BackgroundBlur`, `HighlightBox`, `CalloutLabel` | `05-flashboard-config-latencia-pon.png` | "Aqui você define os limites utilizados na classificação dos indicadores de latência e perda." (`5 ms`, `10 ms`, `1%`, `2%`) |
-| 6. Sinal da PON e Outros Grupos | 42–52s | `TutorialScene`, `SmartZoom`, `BackgroundBlur`, `HighlightBox`, `SectionFocus`, `CalloutLabel` | `05-flashboard-config-latencia-pon.png` → `06-flashboard-config-outros-grupos.png` | "Em Sinal da PON, ajuste os valores de referência de RX e TX." (`-23 dB`, `-26 dB`, `0 dB`, `-1 dB`) → "O Flashboard também centraliza outros parâmetros do ambiente." |
-| 7. Encerramento | 52–59,5s | `OutroScene`, `TextReveal`, `SmoothTransition` | Institucional Anlix | "Configure no Flashboard. Acompanhe os resultados no Flashman." / "Universidade Anlix" |
+## Cenas
 
-## Controle de Privacidade e Fidelidade
-- Captura de login (`image(20261215-171142).webp`) **descartada**.
-- Credenciais PPPoE, endereços MAC, IPs WAN/gerência, identificações de CPE e e-mail `admin@anlix.io` **sanitizados** automaticamente via `engine/screen-analysis/prepare_assets.py`.
-- Nenhum valor técnico foi alterado ou inventado.
-- Nenhum clique ou cursor simulado foi adicionado sobre capturas estáticas.
+1. **Cena 1 — Abertura (`0.0s–4.2s`)**
+   - Background oficial limpo (`anlix-template-bg-clean`), logo oficial única (`Lagarto + anlix`) e logo abaixo a pergunta direta:
+     **"De onde vem os dados do campo Qualidade do ACS?"**
 
+2. **Cena 2 — Origem dos Dados na Aba QUALIDADE (`4.2s–15.0s`)**
+   - `Manager (Flashman) → CPE → Aba QUALIDADE`
+   - Mostra a aba `QUALIDADE`, `Relatório semanal de Wi-Fi` e `Últimos relatórios diários` (com detalhes de `Latência & Perda` e `Sinal da PON`), destacando um bloco por vez sem dupla borda.
+   - Explica que a CPE envia as medições diárias e a classificação Bom/Ruim segue os limites do `Relatórios (Flashboard)`.
+
+3. **Cena 3 — Acesso ao Relatórios (Flashboard) (`15.0s–23.0s`)**
+   - `Manager (Flashman) → Menu Apps → Relatórios (Flashboard)`
+   - Destaca o botão `Apps` e depois isola o card `Flashboard` com foco único.
+
+4. **Cena 4 — Menu Lateral do Relatórios (Flashboard) (`23.0s–31.5s`)**
+   - `Relatórios (Flashboard) → Configurações → Gerenciar Configurações`
+   - Destaca `Configurações` e em seguida `Gerenciar Configurações` sequencialmente.
+
+5. **Cena 5 — Latência & Perda (`31.5s–42.5s`)**
+   - `Relatórios (Flashboard) → Configuração → Latência & Perda`
+   - Destaca individualmente (um por vez, sem borda dupla externa) os campos de latência boa/média e perda boa/média, orientando o cliente a preencher com os **parâmetros da própria operação**.
+
+6. **Cena 6 — Sinal da PON, Demais Grupos e Salvar (`42.5s–53.0s`)**
+   - `Relatórios (Flashboard) → Configuração → Sinal da PON e Salvar`
+   - Destaca sequencialmente os campos de RX e TX em `Sinal da PON`, depois os demais grupos (`Nota da Qualidade do Wi-Fi`, `Descoberta de CPEs`, `Offline & Inativo`, `Uptime`, `Tarefas de Geração de CSV`) e por fim o ícone `Salvar` no canto superior direito.
+
+7. **Cena 7 — Encerramento (`53.0s–59.0s`)**
+   - Tela oficial de contatos Anlix (`Nossos Contatos!` + LinkedIn, Instagram, Site + assinatura `anlix / Inteligência que acelera futuros.`).

@@ -4,53 +4,59 @@
   "cues": [
     {
       "id": "sub-01",
-      "startSeconds": 5.2,
-      "endSeconds": 12.7,
-      "text": "Esses indicadores são apresentados no Flashman.",
-      "emphasis": "Flashman"
+      "startSeconds": 4.3,
+      "endSeconds": 9.4,
+      "text": "Na aba Qualidade do Manager (Flashman), a CPE envia medições diárias de Wi-Fi, latência, perda e sinal óptico.",
+      "emphasis": "Manager (Flashman)"
     },
     {
       "id": "sub-02",
-      "startSeconds": 13.2,
-      "endSeconds": 17.3,
-      "text": "Mas onde esses parâmetros são configurados?",
-      "emphasis": "parâmetros"
+      "startSeconds": 9.6,
+      "endSeconds": 14.8,
+      "text": "A classificação desses dados como Bom ou Ruim vem dos limites configurados no Relatórios (Flashboard).",
+      "emphasis": "Relatórios (Flashboard)"
     },
     {
       "id": "sub-03",
-      "startSeconds": 17.5,
+      "startSeconds": 15.2,
       "endSeconds": 22.8,
-      "text": "Acesse o Flashboard pelo menu Apps.",
-      "emphasis": "Flashboard"
+      "text": "Para editar esses limites, abra o menu Apps no Manager (Flashman) e acesse o Relatórios (Flashboard).",
+      "emphasis": "Relatórios (Flashboard)"
     },
     {
       "id": "sub-04",
       "startSeconds": 23.2,
-      "endSeconds": 31.8,
-      "text": "Dentro do Flashboard, acesse Configurações.",
-      "emphasis": "Configurações"
+      "endSeconds": 31.3,
+      "text": "No menu lateral do Relatórios (Flashboard), acesse Configurações e selecione Gerenciar Configurações.",
+      "emphasis": "Gerenciar Configurações"
     },
     {
       "id": "sub-05",
-      "startSeconds": 32.2,
-      "endSeconds": 41.8,
-      "text": "Aqui você define os limites utilizados na classificação dos indicadores de latência e perda.",
-      "emphasis": "latência e perda"
+      "startSeconds": 31.7,
+      "endSeconds": 37.0,
+      "text": "Em Latência & Perda, preencha os limites de latência boa e média conforme os parâmetros da sua operação.",
+      "emphasis": "parâmetros da sua operação"
     },
     {
       "id": "sub-06",
-      "startSeconds": 42.2,
-      "endSeconds": 47.4,
-      "text": "Em Sinal da PON, ajuste os limites de RX e TX.",
-      "emphasis": "Sinal da PON"
+      "startSeconds": 37.2,
+      "endSeconds": 42.3,
+      "text": "Defina também os limites de perda de pacotes boa e média de acordo com os critérios da sua rede.",
+      "emphasis": "critérios da sua rede"
     },
     {
       "id": "sub-07",
-      "startSeconds": 47.6,
-      "endSeconds": 51.8,
-      "text": "O Flashboard também centraliza outros parâmetros do ambiente.",
-      "emphasis": "Flashboard"
+      "startSeconds": 42.7,
+      "endSeconds": 47.7,
+      "text": "Em Sinal da PON, ajuste os níveis de recepção (RX) e transmissão (TX) conforme a sua operação.",
+      "emphasis": "Sinal da PON"
+    },
+    {
+      "id": "sub-08",
+      "startSeconds": 47.9,
+      "endSeconds": 52.8,
+      "text": "Revise os demais parâmetros da sua operação e clique no ícone Salvar no canto superior direito.",
+      "emphasis": "Salvar"
     }
   ]
 }
-

@@ -2,28 +2,25 @@
   "id": "001-flashman-quality-configuration",
   "compositionId": "Short001FlashmanQuality",
   "outputBasename": "001-flashman-quality-configuration",
-  "title": "ONDE CONFIGURAR OS PARÂMETROS DE QUALIDADE DO FLASHMAN?",
-  "products": ["Flashman", "Flashboard"],
-  "category": "Tutorial técnico / Dúvida frequente",
-  "durationSeconds": 59.5,
+  "title": "DE ONDE VÊM OS DADOS E COMO EDITAR OS PARÂMETROS DA ABA QUALIDADE?",
+  "products": ["Manager (Flashman)", "Relatórios (Flashboard)"],
+  "durationSeconds": 59.0,
   "preset": "short-vertical-1080p",
-  "objective": "Responder à dúvida recorrente de clientes sobre onde são ajustados os parâmetros de latência, perda de pacotes e sinal da PON exibidos na aba QUALIDADE do Flashman.",
-  "centralMessage": "Os parâmetros são configurados no Flashboard, dentro da seção Configurações. O Flashman apresenta os indicadores de qualidade utilizando os limites estabelecidos nessas configurações.",
+  "objective": "Explicar com máxima nitidez de onde vêm os dados e classificações da aba QUALIDADE no Manager (Flashman) e demonstrar o caminho exato para editar e salvar esses parâmetros no Relatórios (Flashboard), sem sobrepor textos aos campos reais.",
+  "centralMessage": "A CPE envia as medições para a aba QUALIDADE do Manager (Flashman), e os limites que classificam esses dados são editados e salvos no Relatórios (Flashboard), em Configurações → Gerenciar Configurações.",
   "assetPipeline": {
-    "contactSheetSource": "assets/raw/contact-sheet.jpg",
     "discardedCaptures": [
       {
-        "sourceLabel": "image(20261215-171142).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-11-31.png",
         "reason": "Tela de login descartada conforme diretriz de segurança (Parte 6): contém campo de e-mail administrativo e senha."
       }
     ],
     "captures": [
       {
         "id": "flashman-qualidade-overview",
-        "sourceLabel": "image(20261215-170739).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-07-21.png",
         "filename": "01-flashman-qualidade-overview.png",
-        "cropBox": [0, 18, 511, 252],
-        "upscaleFactor": 3.0,
+        "upscaleFactor": 2.0,
         "redactRegions": [
           { "label": "pppoe_mac_wan_mgmt_ip_row1", "x": 0.165, "y": 0.215, "width": 0.320, "height": 0.105, "mode": "blur" },
           { "label": "identificacao_row1", "x": 0.615, "y": 0.215, "width": 0.060, "height": 0.065, "mode": "blur" },
@@ -32,10 +29,9 @@
       },
       {
         "id": "flashman-qualidade-detalhes",
-        "sourceLabel": "image(20261215-170802).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-07-56.png",
         "filename": "02-flashman-qualidade-detalhes.png",
-        "cropBox": [513, 18, 1020, 252],
-        "upscaleFactor": 3.0,
+        "upscaleFactor": 2.0,
         "redactRegions": [
           { "label": "pppoe_mac_wan_mgmt_ip_top", "x": 0.165, "y": 0.040, "width": 0.320, "height": 0.105, "mode": "blur" },
           { "label": "identificacao_top", "x": 0.615, "y": 0.040, "width": 0.060, "height": 0.065, "mode": "blur" }
@@ -43,10 +39,9 @@
       },
       {
         "id": "manager-apps-flashboard",
-        "sourceLabel": "image(20261215-170813).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-08-09.png",
         "filename": "03-manager-apps-flashboard.png",
-        "cropBox": [0, 274, 511, 508],
-        "upscaleFactor": 3.0,
+        "upscaleFactor": 2.0,
         "redactRegions": [
           { "label": "admin_email_header", "x": 0.855, "y": 0.020, "width": 0.100, "height": 0.055, "mode": "solid_match" },
           { "label": "pppoe_mac_wan_mgmt_ip_bottom", "x": 0.165, "y": 0.745, "width": 0.320, "height": 0.105, "mode": "blur" },
@@ -55,31 +50,27 @@
       },
       {
         "id": "flashboard-menu-configuracoes",
-        "sourceLabel": "image(20261215-171225).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-12-18.png",
         "filename": "04-flashboard-menu-configuracoes.png",
-        "cropBox": [71, 528, 441, 767],
-        "upscaleFactor": 3.0,
+        "upscaleFactor": 2.0,
         "redactRegions": [
           { "label": "admin_email_sidebar", "x": 0.015, "y": 0.118, "width": 0.160, "height": 0.032, "mode": "solid_match" }
         ]
       },
       {
         "id": "flashboard-config-latencia-pon",
-        "sourceLabel": "image(20261215-171241).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-12-36.png",
         "filename": "05-flashboard-config-latencia-pon.png",
-        "cropBox": [520, 528, 1015, 764],
-        "upscaleFactor": 3.0,
+        "upscaleFactor": 2.0,
         "redactRegions": []
       },
       {
         "id": "flashboard-config-outros-grupos",
-        "sourceLabel": "image(20261215-171311).webp",
+        "sourceLabel": "Captura de tela de 2026-12-15 14-13-05.png",
         "filename": "06-flashboard-config-outros-grupos.png",
-        "cropBox": [17, 784, 494, 1016],
-        "upscaleFactor": 3.0,
+        "upscaleFactor": 2.0,
         "redactRegions": []
       }
     ]
   }
 }
-
