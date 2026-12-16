@@ -4,10 +4,10 @@
   "outputBasename": "001-flashman-quality-configuration",
   "title": "DE ONDE VÊM OS DADOS E COMO EDITAR OS PARÂMETROS DA ABA QUALIDADE?",
   "products": ["Manager (Flashman)", "Relatórios (Flashboard)"],
-  "durationSeconds": 59.0,
+  "durationSeconds": 59.5,
   "preset": "short-vertical-1080p",
-  "objective": "Explicar com máxima nitidez de onde vêm os dados e classificações da aba QUALIDADE no Manager (Flashman) e demonstrar o caminho exato para editar e salvar esses parâmetros no Relatórios (Flashboard), sem sobrepor textos aos campos reais.",
-  "centralMessage": "A CPE envia as medições para a aba QUALIDADE do Manager (Flashman), e os limites que classificam esses dados são editados e salvos no Relatórios (Flashboard), em Configurações → Gerenciar Configurações.",
+  "objective": "Explicar com precisão técnica que a aba QUALIDADE do Manager (Flashman) exibe um parser coletado no Relatórios (Flashboard) — resumo diário de Latência & Perda, Sinal da PON e Uptime, além do Score Semanal de Wi-Fi — e demonstrar como editar e salvar esses parâmetros sem sugerir valores fixos.",
+  "centralMessage": "Os dados exibidos na aba QUALIDADE do Manager (Flashman) são um parser coletado e classificado no Relatórios (Flashboard): resumos diários (Latência & Perda, Sinal da PON e Uptime) e Score Semanal de Wi-Fi. Todas as regras e janelas são configuradas em Configurações → Gerenciar Configurações.",
   "assetPipeline": {
     "discardedCaptures": [
       {

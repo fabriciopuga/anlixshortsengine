@@ -4,58 +4,65 @@
   "cues": [
     {
       "id": "sub-01",
-      "startSeconds": 4.3,
-      "endSeconds": 9.4,
-      "text": "Na aba Qualidade do Manager (Flashman), a CPE envia medições diárias de Wi-Fi, latência, perda e sinal óptico.",
-      "emphasis": "Manager (Flashman)"
+      "startSeconds": 4.1,
+      "endSeconds": 7.9,
+      "text": "Os dados da aba Qualidade no Manager (Flashman) são um parser coletado no Relatórios (Flashboard).",
+      "emphasis": "Relatórios (Flashboard)"
     },
     {
       "id": "sub-02",
-      "startSeconds": 9.6,
-      "endSeconds": 14.8,
-      "text": "A classificação desses dados como Bom ou Ruim vem dos limites configurados no Relatórios (Flashboard).",
-      "emphasis": "Relatórios (Flashboard)"
+      "startSeconds": 8.1,
+      "endSeconds": 12.2,
+      "text": "Nessa aba do ACS, o resumo diário exibe Latência & Perda, Sinal da PON e Tempo ligado (Uptime) da CPE.",
+      "emphasis": "resumo diário"
     },
     {
       "id": "sub-03",
-      "startSeconds": 15.2,
-      "endSeconds": 22.8,
-      "text": "Para editar esses limites, abra o menu Apps no Manager (Flashman) e acesse o Relatórios (Flashboard).",
-      "emphasis": "Relatórios (Flashboard)"
+      "startSeconds": 12.4,
+      "endSeconds": 16.4,
+      "text": "Já a nota de Wi-Fi atua em janela maior: faz coletas na semana e exibe o score semanal ao final.",
+      "emphasis": "score semanal"
     },
     {
       "id": "sub-04",
-      "startSeconds": 23.2,
-      "endSeconds": 31.3,
+      "startSeconds": 16.7,
+      "endSeconds": 23.8,
+      "text": "Para configurar limites e janelas, abra o menu Apps no Manager (Flashman) e acesse o Relatórios (Flashboard).",
+      "emphasis": "Relatórios (Flashboard)"
+    },
+    {
+      "id": "sub-05",
+      "startSeconds": 24.2,
+      "endSeconds": 31.8,
       "text": "No menu lateral do Relatórios (Flashboard), acesse Configurações e selecione Gerenciar Configurações.",
       "emphasis": "Gerenciar Configurações"
     },
     {
-      "id": "sub-05",
-      "startSeconds": 31.7,
-      "endSeconds": 37.0,
+      "id": "sub-06",
+      "startSeconds": 32.2,
+      "endSeconds": 37.4,
       "text": "Em Latência & Perda, preencha os limites de latência boa e média conforme os parâmetros da sua operação.",
       "emphasis": "parâmetros da sua operação"
     },
     {
-      "id": "sub-06",
-      "startSeconds": 37.2,
-      "endSeconds": 42.3,
+      "id": "sub-07",
+      "startSeconds": 37.6,
+      "endSeconds": 42.8,
       "text": "Defina também os limites de perda de pacotes boa e média de acordo com os critérios da sua rede.",
       "emphasis": "critérios da sua rede"
     },
     {
-      "id": "sub-07",
-      "startSeconds": 42.7,
-      "endSeconds": 47.7,
+      "id": "sub-08",
+      "startSeconds": 43.2,
+      "endSeconds": 48.2,
       "text": "Em Sinal da PON, ajuste os níveis de recepção (RX) e transmissão (TX) conforme a sua operação.",
       "emphasis": "Sinal da PON"
     },
     {
-      "id": "sub-08",
-      "startSeconds": 47.9,
-      "endSeconds": 52.8,
-      "text": "Revise os demais parâmetros da sua operação e clique no ícone Salvar no canto superior direito.",
+      "id": "sub-09",
+      "startSeconds": 48.4,
+      "endSeconds": 53.3,
+      "text": "Revise as janelas semanais e demais parâmetros, e clique em Salvar no canto superior direito.",
       "emphasis": "Salvar"
     }
   ]

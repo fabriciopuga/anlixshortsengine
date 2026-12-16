@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "durationSeconds": 59.0,
+  "durationSeconds": 59.5,
   "audio": {
     "bedSrc": "audio/anlix-official-background.mp3",
     "volume": 0.28,
@@ -16,19 +16,19 @@
       "id": "scene-01-abertura",
       "type": "intro",
       "startSeconds": 0,
-      "endSeconds": 4.2,
+      "endSeconds": 4.0,
       "title": "De onde vem os dados do campo Qualidade do ACS?"
     },
     {
       "id": "scene-02-origem-dados-qualidade",
       "type": "tutorial",
-      "startSeconds": 4.2,
-      "endSeconds": 15.0,
+      "startSeconds": 4.0,
+      "endSeconds": 16.5,
       "productLabel": "Manager (Flashman)",
       "stepTag": "Aba QUALIDADE",
       "stepIndex": 1,
       "totalSteps": 5,
-      "stepPath": ["Manager (Flashman)", "CPE", "Aba QUALIDADE"],
+      "stepPath": ["Manager (Flashman)", "Aba QUALIDADE", "Parser do Relatórios (Flashboard)"],
       "stageHeight": 640,
       "captures": [
         {
@@ -36,29 +36,32 @@
           "aspectRatio": 2.1268,
           "screenLabel": "Manager (Flashman) • Aba QUALIDADE",
           "startFrame": 0,
-          "endFrame": 168,
+          "endFrame": 212,
           "zoom": {
             "animation": "smart-zoom",
-            "focus": { "x": 0.50, "y": 0.56 },
-            "startScale": 1.15,
-            "scale": 1.24,
-            "driftScale": 0.02,
-            "duration": 75,
-            "delay": 10,
-            "easing": "easeInOut"
+            "focus": { "x": 0.48, "y": 0.50 },
+            "startScale": 1.12,
+            "scale": 1.20,
+            "driftScale": 0.015,
+            "duration": 65,
+            "delay": 6,
+            "easing": "easeInOut",
+            "panTo": { "x": 0.58, "y": 0.58 },
+            "panStartFrame": 106,
+            "panDuration": 48
           },
           "zoom9x16": {
             "animation": "smart-zoom",
-            "focus": { "x": 0.34, "y": 0.58 },
-            "startScale": 1.20,
-            "scale": 1.32,
-            "driftScale": 0.02,
-            "duration": 60,
-            "delay": 8,
+            "focus": { "x": 0.34, "y": 0.50 },
+            "startScale": 1.18,
+            "scale": 1.30,
+            "driftScale": 0.015,
+            "duration": 55,
+            "delay": 6,
             "easing": "easeInOut",
             "panTo": { "x": 0.62, "y": 0.58 },
-            "panStartFrame": 74,
-            "panDuration": 70
+            "panStartFrame": 106,
+            "panDuration": 50
           },
           "highlights": [
             {
@@ -67,21 +70,10 @@
               "color": "#BCC82E",
               "borderWidth": 4.5,
               "borderRadius": 6,
-              "arrow": "bottom",
+              "arrow": "top",
               "arrowSize": 34,
               "startFrame": 6,
-              "endFrame": 54
-            },
-            {
-              "id": "hl-wifi-semanal",
-              "rect": { "x": 0.076, "y": 0.452, "width": 0.146, "height": 0.324 },
-              "color": "#7CB316",
-              "borderWidth": 4.5,
-              "borderRadius": 10,
-              "arrow": "right",
-              "arrowSize": 34,
-              "startFrame": 54,
-              "endFrame": 104
+              "endFrame": 112
             },
             {
               "id": "hl-relatorios-diarios",
@@ -89,61 +81,67 @@
               "color": "#7CB316",
               "borderWidth": 4.5,
               "borderRadius": 10,
-              "arrow": "bottom",
-              "arrowSize": 34,
-              "startFrame": 104,
-              "endFrame": 158
+              "arrow": "top",
+              "arrowSize": 36,
+              "startFrame": 112,
+              "endFrame": 204
             }
           ]
         },
         {
           "src": "assets/001-flashman-quality-configuration/02-flashman-qualidade-detalhes.png",
           "aspectRatio": 2.1268,
-          "screenLabel": "Manager (Flashman) • Detalhes dos Relatórios Diários",
-          "startFrame": 144,
-          "endFrame": 324,
+          "screenLabel": "Manager (Flashman) • Resumo Diário e Score Semanal",
+          "startFrame": 194,
+          "endFrame": 375,
           "zoom": {
             "animation": "smart-zoom",
-            "focus": { "x": 0.52, "y": 0.74 },
-            "startScale": 1.15,
-            "scale": 1.23,
-            "driftScale": 0.02,
-            "duration": 80,
+            "focus": { "x": 0.54, "y": 0.66 },
+            "startScale": 1.16,
+            "scale": 1.24,
+            "driftScale": 0.015,
+            "duration": 42,
             "delay": 0,
-            "easing": "easeInOut"
+            "easing": "easeInOut",
+            "panTo": { "x": 0.34, "y": 0.44 },
+            "panStartFrame": 48,
+            "panDuration": 48
           },
           "zoom9x16": {
             "animation": "smart-zoom",
-            "focus": { "x": 0.60, "y": 0.74 },
-            "startScale": 1.22,
-            "scale": 1.32,
-            "driftScale": 0.02,
-            "duration": 80,
+            "focus": { "x": 0.60, "y": 0.66 },
+            "startScale": 1.24,
+            "scale": 1.36,
+            "driftScale": 0.015,
+            "duration": 42,
             "delay": 0,
-            "easing": "easeInOut"
+            "easing": "easeInOut",
+            "panTo": { "x": 0.26, "y": 0.44 },
+            "panStartFrame": 48,
+            "panDuration": 48
           },
           "highlights": [
             {
-              "id": "hl-detalhes-latencia",
+              "id": "hl-detalhes-latencia-pon",
               "rect": { "x": 0.262, "y": 0.468, "width": 0.710, "height": 0.252 },
               "color": "#FF9215",
               "borderWidth": 4.5,
               "borderRadius": 10,
-              "arrow": "left",
+              "arrow": "top",
               "arrowSize": 34,
               "startFrame": 10,
-              "endFrame": 96
+              "endFrame": 56
             },
             {
-              "id": "hl-detalhes-pon",
-              "rect": { "x": 0.262, "y": 0.748, "width": 0.710, "height": 0.244 },
+              "id": "hl-wifi-score-semanal",
+              "rect": { "x": 0.072, "y": 0.285, "width": 0.126, "height": 0.315 },
               "color": "#7CB316",
-              "borderWidth": 4.5,
-              "borderRadius": 10,
-              "arrow": "left",
-              "arrowSize": 34,
-              "startFrame": 96,
-              "endFrame": 178
+              "borderWidth": 5,
+              "borderRadius": 12,
+              "arrow": "right",
+              "arrowSize": 38,
+              "startFrame": 58,
+              "endFrame": 176
             }
           ]
         }
@@ -152,8 +150,8 @@
     {
       "id": "scene-03-acesso-flashboard-apps",
       "type": "tutorial",
-      "startSeconds": 15.0,
-      "endSeconds": 23.0,
+      "startSeconds": 16.5,
+      "endSeconds": 24.0,
       "productLabel": "Manager (Flashman)",
       "stepTag": "Menu Apps",
       "stepIndex": 2,
@@ -171,8 +169,8 @@
             "startScale": 1.24,
             "scale": 1.72,
             "driftScale": 0.02,
-            "duration": 78,
-            "delay": 24,
+            "duration": 72,
+            "delay": 20,
             "easing": "easeInOut"
           },
           "zoom9x16": {
@@ -181,8 +179,8 @@
             "startScale": 1.32,
             "scale": 1.96,
             "driftScale": 0.02,
-            "duration": 78,
-            "delay": 24,
+            "duration": 72,
+            "delay": 20,
             "easing": "easeInOut"
           },
           "spotlights": [
@@ -195,9 +193,9 @@
               "showBorder": true,
               "arrow": "right",
               "arrowSize": 36,
-              "startFrame": 78,
-              "endFrame": 236,
-              "enterDuration": 22
+              "startFrame": 72,
+              "endFrame": 222,
+              "enterDuration": 20
             }
           ],
           "highlights": [
@@ -209,8 +207,8 @@
               "borderRadius": 8,
               "arrow": "right",
               "arrowSize": 34,
-              "startFrame": 8,
-              "endFrame": 78
+              "startFrame": 6,
+              "endFrame": 72
             }
           ]
         }
@@ -219,8 +217,8 @@
     {
       "id": "scene-04-menu-gerenciar-configuracoes",
       "type": "tutorial",
-      "startSeconds": 23.0,
-      "endSeconds": 31.5,
+      "startSeconds": 24.0,
+      "endSeconds": 32.0,
       "productLabel": "Relatórios (Flashboard)",
       "stepTag": "Configurações",
       "stepIndex": 3,
@@ -238,8 +236,8 @@
             "startScale": 1.0,
             "scale": 1.58,
             "driftScale": 0.02,
-            "duration": 76,
-            "delay": 16,
+            "duration": 72,
+            "delay": 14,
             "easing": "easeInOut"
           },
           "zoom9x16": {
@@ -248,8 +246,8 @@
             "startScale": 1.0,
             "scale": 1.88,
             "driftScale": 0.02,
-            "duration": 76,
-            "delay": 16,
+            "duration": 72,
+            "delay": 14,
             "easing": "easeInOut"
           },
           "highlights": [
@@ -261,8 +259,8 @@
               "borderRadius": 8,
               "arrow": "right",
               "arrowSize": 36,
-              "startFrame": 22,
-              "endFrame": 116
+              "startFrame": 18,
+              "endFrame": 108
             },
             {
               "id": "hl-gerenciar-config",
@@ -272,8 +270,8 @@
               "borderRadius": 8,
               "arrow": "right",
               "arrowSize": 36,
-              "startFrame": 116,
-              "endFrame": 252
+              "startFrame": 108,
+              "endFrame": 236
             }
           ]
         }
@@ -282,8 +280,8 @@
     {
       "id": "scene-05-editar-latencia-e-perda",
       "type": "tutorial",
-      "startSeconds": 31.5,
-      "endSeconds": 42.5,
+      "startSeconds": 32.0,
+      "endSeconds": 43.0,
       "productLabel": "Relatórios (Flashboard)",
       "stepTag": "Latência & Perda",
       "stepIndex": 4,
@@ -384,8 +382,8 @@
     {
       "id": "scene-06-sinal-pon-grupos-e-salvar",
       "type": "tutorial",
-      "startSeconds": 42.5,
-      "endSeconds": 53.0,
+      "startSeconds": 43.0,
+      "endSeconds": 53.5,
       "productLabel": "Relatórios (Flashboard)",
       "stepTag": "Sinal da PON e Salvar",
       "stepIndex": 5,
@@ -545,8 +543,8 @@
     {
       "id": "scene-07-encerramento",
       "type": "outro",
-      "startSeconds": 53.0,
-      "endSeconds": 59.0
+      "startSeconds": 53.5,
+      "endSeconds": 59.5
     }
   ]
 }

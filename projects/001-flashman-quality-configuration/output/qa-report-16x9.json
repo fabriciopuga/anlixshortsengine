@@ -1,16 +1,16 @@
 {
   "projectId": "001-flashman-quality-configuration",
   "format": "16:9",
-  "validatedAt": "2026-12-16T13:56:40.387Z",
+  "validatedAt": "2026-12-16T17:21:29.761Z",
   "outputPath": "projects/001-flashman-quality-configuration/output/001-flashman-quality-configuration-16x9.mp4",
-  "fileSizeBytes": 76355192,
-  "durationSeconds": 59.008,
+  "fileSizeBytes": 77606492,
+  "durationSeconds": 59.52,
   "allChecksPassed": true,
   "checks": [
     {
       "name": "duration_within_60s",
       "passed": true,
-      "details": "59.01s (alvo: 50–60s)"
+      "details": "59.52s (alvo: 50–60s)"
     },
     {
       "name": "resolution_1920x1080",
@@ -30,7 +30,7 @@
     {
       "name": "video_bitrate_high_quality",
       "passed": true,
-      "details": "10.16 Mbps (render target: 16 Mbps / PNG -> H.264 VBR com saturação visual em fundo corporativo estático)"
+      "details": "10.24 Mbps (render target: 16 Mbps / PNG -> H.264 VBR com saturação visual em fundo corporativo estático)"
     },
     {
       "name": "audio_codec_aac",
@@ -45,7 +45,7 @@
     {
       "name": "subtitles_synced",
       "passed": true,
-      "details": "8 legendas sincronizadas sem sobreposição"
+      "details": "9 legendas sincronizadas sem sobreposição"
     },
     {
       "name": "privacy_sanitization",
@@ -56,37 +56,37 @@
   "reviewFrames": [
     {
       "sceneId": "scene-01-abertura",
-      "timestampSeconds": 2.31,
+      "timestampSeconds": 2.2,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-01-abertura.png"
     },
     {
       "sceneId": "scene-02-origem-dados-qualidade",
-      "timestampSeconds": 10.14,
+      "timestampSeconds": 10.88,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-02-origem-dados-qualidade.png"
     },
     {
       "sceneId": "scene-03-acesso-flashboard-apps",
-      "timestampSeconds": 19.4,
+      "timestampSeconds": 20.63,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-03-acesso-flashboard-apps.png"
     },
     {
       "sceneId": "scene-04-menu-gerenciar-configuracoes",
-      "timestampSeconds": 27.68,
+      "timestampSeconds": 28.4,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-04-menu-gerenciar-configuracoes.png"
     },
     {
       "sceneId": "scene-05-editar-latencia-e-perda",
-      "timestampSeconds": 37.55,
+      "timestampSeconds": 38.05,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-05-editar-latencia-e-perda.png"
     },
     {
       "sceneId": "scene-06-sinal-pon-grupos-e-salvar",
-      "timestampSeconds": 48.27,
+      "timestampSeconds": 48.77,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-06-sinal-pon-grupos-e-salvar.png"
     },
     {
       "sceneId": "scene-07-encerramento",
-      "timestampSeconds": 56.3,
+      "timestampSeconds": 56.8,
       "file": "projects/001-flashman-quality-configuration/output/qa-frames-16x9/scene-07-encerramento.png"
     },
     {

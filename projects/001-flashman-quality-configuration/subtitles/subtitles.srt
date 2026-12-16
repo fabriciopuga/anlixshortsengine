@@ -1,31 +1,35 @@
 1
-00:00:04,300 --> 00:00:09,400
-Na aba Qualidade do Manager (Flashman), a CPE envia medições diárias de Wi-Fi, latência, perda e sinal óptico.
+00:00:04,100 --> 00:00:07,900
+Os dados da aba Qualidade no Manager (Flashman) são um parser coletado no Relatórios (Flashboard).
 
 2
-00:00:09,600 --> 00:00:14,800
-A classificação desses dados como Bom ou Ruim vem dos limites configurados no Relatórios (Flashboard).
+00:00:08,100 --> 00:00:12,200
+Nessa aba do ACS, o resumo diário exibe Latência & Perda, Sinal da PON e Tempo ligado (Uptime) da CPE.
 
 3
-00:00:15,200 --> 00:00:22,800
-Para editar esses limites, abra o menu Apps no Manager (Flashman) e acesse o Relatórios (Flashboard).
+00:00:12,400 --> 00:00:16,400
+Já a nota de Wi-Fi atua em janela maior: faz coletas na semana e exibe o score semanal ao final.
 
 4
-00:00:23,200 --> 00:00:31,300
-No menu lateral do Relatórios (Flashboard), acesse Configurações e selecione Gerenciar Configurações.
+00:00:16,700 --> 00:00:23,800
+Para configurar limites e janelas, abra o menu Apps no Manager (Flashman) e acesse o Relatórios (Flashboard).
 
 5
-00:00:31,700 --> 00:00:37,000
-Em Latência & Perda, preencha os limites de latência boa e média conforme os parâmetros da sua operação.
+00:00:24,200 --> 00:00:31,800
+No menu lateral do Relatórios (Flashboard), acesse Configurações e selecione Gerenciar Configurações.
 
 6
-00:00:37,200 --> 00:00:42,300
-Defina também os limites de perda de pacotes boa e média de acordo com os critérios da sua rede.
+00:00:32,200 --> 00:00:37,400
+Em Latência & Perda, preencha os limites de latência boa e média conforme os parâmetros da sua operação.
 
 7
-00:00:42,700 --> 00:00:47,700
-Em Sinal da PON, ajuste os níveis de recepção (RX) e transmissão (TX) conforme a sua operação.
+00:00:37,600 --> 00:00:42,800
+Defina também os limites de perda de pacotes boa e média de acordo com os critérios da sua rede.
 
 8
-00:00:47,900 --> 00:00:52,800
-Revise os demais parâmetros da sua operação e clique no ícone Salvar no canto superior direito.
+00:00:43,200 --> 00:00:48,200
+Em Sinal da PON, ajuste os níveis de recepção (RX) e transmissão (TX) conforme a sua operação.
+
+9
+00:00:48,400 --> 00:00:53,300
+Revise as janelas semanais e demais parâmetros, e clique em Salvar no canto superior direito.
