@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 """
-ANLIX SHORTS ENGINE — Screen Asset Preparation & Privacy Sanitizer
-Extracts, upscales/sharpens, and sanitizes product UI captures while preserving 100% UI fidelity.
-Automatically redacts credentials, admin emails, MACs, serial numbers, and unnecessary IPs.
+ANLIX SHORTS ENGINE — Screen Asset Preparation, 4K Crisp Upscaling & Privacy Sanitizer
+Enhances sharpness and resolution of screenshots (Lanczos + crisp micro-sharpening to ~4K)
+and screen recordings (2x Lanczos + unsharp) while sanitizing credentials, admin emails,
+MACs, serial numbers, and unnecessary IPs.
 """
 
 import json
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
+from PIL import Image, ImageEnhance, ImageFilter
 
 
 def sanitize_and_upscale(
     im: Image.Image,
     redact_regions: list[dict],
-    upscale_factor: float = 3.0,
+    upscale_factor: float = 2.0,
 ) -> Image.Image:
     """Apply clean surface-matched privacy blur to sensitive regions and upscale crisply."""
     work = im.convert("RGB")
@@ -34,7 +36,6 @@ def sanitize_and_upscale(
         patch = work.crop((x0, y0, x1, y1))
 
         if mode == "solid_match":
-            # Sample clean border color around the region and paint a subtle frosted pill
             sample_y = max(0, y0 - 2) if y0 >= 2 else min(h - 1, y1 + 1)
             bg_rgb = work.getpixel((min(w - 1, x0 + 2), sample_y))
             blurred = patch.filter(ImageFilter.GaussianBlur(radius=6))
@@ -42,21 +43,55 @@ def sanitize_and_upscale(
             blended = Image.blend(blurred, overlay, alpha=0.82)
             work.paste(blended, (x0, y0))
         else:
-            # Strong Gaussian blur so no identifier/MAC/IP/email can be read
             radius = max(5, int(round(min(patch.size) * 0.45)))
             blurred = patch.filter(ImageFilter.GaussianBlur(radius=radius))
-            # Blend slightly toward local average so edges look completely natural
             avg = patch.resize((1, 1), Image.Resampling.BOX).resize(patch.size)
             blended = Image.blend(blurred, avg, alpha=0.45)
             work.paste(blended, (x0, y0))
 
-    # Crisp Lanczos upscale + gentle unsharp mask for 1080x1920 legibility
+    if upscale_factor <= 1.01:
+        # Still apply mild clarity without resizing if caller explicitly locks 1.0
+        return work
+
+    # 4K-class Lanczos supersampling + edge-safe micro-sharpen so fine UI text stays razor-sharp under Remotion zoom
     target_w = int(round(w * upscale_factor))
     target_h = int(round(h * upscale_factor))
     up = work.resize((target_w, target_h), Image.Resampling.LANCZOS)
-    up = up.filter(ImageFilter.UnsharpMask(radius=1.2, percent=115, threshold=2))
-    up = ImageEnhance.Contrast(up).enhance(1.04)
+    up = up.filter(ImageFilter.UnsharpMask(radius=0.85, percent=95, threshold=2))
+    up = ImageEnhance.Contrast(up).enhance(1.03)
     return up
+
+
+def enhance_video_asset(
+    src_video: Path,
+    dest_video: Path,
+    ffmpeg_bin: Path,
+    target_min_width: int = 3840,
+) -> None:
+    """Upscale and sharpen added screen-recording clips below 4K for maximum UI legibility."""
+    dest_video.parent.mkdir(parents=True, exist_ok=True)
+    vf = f"scale=max(iw*2\\,{target_min_width}):-2:flags=lanczos,unsharp=5:5:0.75:3:3:0.0"
+    subprocess.run(
+        [
+            str(ffmpeg_bin),
+            "-y",
+            "-i",
+            str(src_video),
+            "-vf",
+            vf,
+            "-c:v",
+            "libx264",
+            "-preset",
+            "slow",
+            "-crf",
+            "14",
+            "-pix_fmt",
+            "yuv420p",
+            "-an",
+            str(dest_video),
+        ],
+        check=True,
+    )
 
 
 def process_project(project_json_path: str) -> None:
@@ -83,7 +118,8 @@ def process_project(project_json_path: str) -> None:
         cs_file = Path(contact_sheet_path)
         if not cs_file.is_absolute():
             cs_file = project_dir / cs_file
-        sheet_img = Image.open(cs_file).convert("RGB")
+        if cs_file.exists():
+            sheet_img = Image.open(cs_file).convert("RGB")
 
     manifest = {
         "projectId": project_id,

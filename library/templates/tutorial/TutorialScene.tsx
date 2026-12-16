@@ -1,16 +1,16 @@
 import React from "react";
-import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SmartZoom } from "../../animations/smart-zoom/SmartZoom";
 import { HighlightBox } from "../../animations/highlight/HighlightBox";
 import { SpotlightFocus } from "../../animations/spotlight/SpotlightFocus";
 import { BackgroundBlur } from "../../animations/focus-blur/BackgroundBlur";
 import { TextReveal } from "../../animations/text-reveal/TextReveal";
 import { SmoothTransition } from "../../transitions/SmoothTransition";
-import { CalloutLabel } from "../../effects/CalloutLabel";
 import { SectionFocus } from "../../effects/SectionFocus";
 import type {
   BackgroundBlurConfig,
   CalloutItemConfig,
+  ClickMarkerConfig,
   HighlightBoxConfig,
   SectionFocusItem,
   SmartZoomConfig,
@@ -20,134 +20,107 @@ import brandColors from "../../../brand/colors.json";
 import brandTypography from "../../../brand/typography.json";
 
 export interface CaptureLayerConfig {
-  /** Image path inside public/ */
+  /** Media path inside public/ (.png/.jpg or .mp4/.webm) */
   src: string;
+  mediaType?: "image" | "video";
   /** Natural aspect ratio (width / height) of the capture so highlight coords map 1:1 */
   aspectRatio: number;
-  /** Optional breadcrumb label in stage chrome */
+  /** Concise screen identifier shown only in the thin top window bar (outside the real UI) */
   screenLabel: string;
-  /** Optional start/end frame inside the scene if crossfading multiple captures */
   startFrame?: number;
   endFrame?: number;
+  /** Primary camera framing (used in 16:9 and as fallback for 9:16) */
   zoom: SmartZoomConfig;
+  /** Optional dedicated camera framing for 9:16 vertical mobile layout */
+  zoom9x16?: SmartZoomConfig;
   highlights?: HighlightBoxConfig[];
   spotlights?: SpotlightConfig[];
   blurs?: BackgroundBlurConfig[];
   sections?: SectionFocusItem[];
+  clicks?: ClickMarkerConfig[];
 }
 
 export interface TutorialSceneProps {
-  sceneTitle: string;
+  sceneTitle?: string;
   sceneKicker?: string;
+  stepPath?: string[];
   durationFrames: number;
   captures: CaptureLayerConfig[];
   callouts?: CalloutItemConfig[];
   calloutColumns?: 1 | 2;
-  /** Optional clean list of pills/chips (e.g. secondary groups in Flashboard) */
   groupChips?: Array<{ label: string; startFrame: number; activeUntil?: number }>;
   stageHeight?: number;
 }
 
 /**
- * Reusable Technical Tutorial Scene Template.
- * Preserves 100% UI fidelity of the original product capture while applying modular library animations.
+ * High-Resolution, Zero-Overlap, Zero-Redundancy Tutorial Scene Template.
+ * - Maximizes real capture resolution across full width in both 16:9 and 9:16.
+ * - Never places text badges, labels, or cards over real UI fields.
+ * - Eliminates duplicate side-column text so the single high-res explanation bar carries 100% focus.
  */
 export const TutorialScene: React.FC<TutorialSceneProps> = ({
-  sceneTitle,
-  sceneKicker,
+  stepPath = [],
   durationFrames,
   captures,
-  callouts = [],
-  calloutColumns = 1,
-  groupChips = [],
-  stageHeight = 690,
+  stageHeight = 760,
 }) => {
   const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
-  // Determine which capture is currently dominant for the top browser chrome label
   const activeCapture =
     captures.find(
       (c) => frame >= (c.startFrame ?? 0) && frame < (c.endFrame ?? durationFrames + 1)
     ) ?? captures[0];
 
+  // Full-width, high-resolution stage dimensions (zero side-column squeezing!)
+  const viewportWidth = isLandscape ? 1792 : 996;
+  const resolvedStageHeight = isLandscape ? 732 : stageHeight;
+  const headerHeight = 46;
+  const viewportHeight = resolvedStageHeight - headerHeight;
+
   return (
     <SmoothTransition
       durationFrames={durationFrames}
-      type="fade-slide"
+      type="crossfade"
       enterFrames={14}
       exitFrames={12}
-      shiftPx={18}
     >
       <div
         style={{
           width: "100%",
           height: "100%",
-          padding: "136px 56px 320px 56px",
+          padding: isLandscape ? "214px 64px 132px 64px" : "216px 42px 326px 42px",
           boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          gap: 30,
+          alignItems: "center",
           fontFamily: brandTypography.families.display.stack,
         }}
       >
-        {/* Scene Heading */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          {sceneKicker ? (
-            <TextReveal delay={2} duration={14} distance={14}>
-              <span
-                style={{
-                  fontFamily: brandTypography.families.mono.stack,
-                  fontSize: 19,
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: brandColors.palette.lime.hex,
-                }}
-              >
-                {sceneKicker}
-              </span>
-            </TextReveal>
-          ) : null}
-
-          <TextReveal delay={6} duration={16} distance={22}>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: 42,
-                fontWeight: 700,
-                lineHeight: 1.15,
-                letterSpacing: "-0.02em",
-                color: brandColors.palette.softSand.hex,
-              }}
-            >
-              {sceneTitle}
-            </h2>
-          </TextReveal>
-        </div>
-
-        {/* Authentic Product Capture Stage */}
+        {/* Full-Resolution Authentic Product Capture Stage */}
         <div
           style={{
-            width: "100%",
-            height: stageHeight,
-            borderRadius: 22,
+            width: viewportWidth,
+            height: resolvedStageHeight,
+            borderRadius: 18,
             overflow: "hidden",
-            border: "1.5px solid rgba(250, 247, 232, 0.16)",
+            border: "1.5px solid rgba(250, 247, 232, 0.20)",
             backgroundColor: "#141713",
-            boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)",
+            boxShadow: "0 24px 64px rgba(0, 0, 0, 0.60)",
             display: "flex",
             flexDirection: "column",
             flexShrink: 0,
           }}
         >
-          {/* Minimal Window Top Bar */}
+          {/* Thin Minimal Window Header Bar (outside the product capture — single breadcrumb location) */}
           <div
             style={{
-              height: 46,
+              height: headerHeight,
               padding: "0 20px",
-              backgroundColor: "#1E231D",
-              borderBottom: "1px solid rgba(250, 247, 232, 0.09)",
+              backgroundColor: "#1C211B",
+              borderBottom: "1px solid rgba(250, 247, 232, 0.12)",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -160,61 +133,88 @@ export const TutorialScene: React.FC<TutorialSceneProps> = ({
               <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: brandColors.palette.adaptiveGreen.hex }} />
             </div>
 
-            <span
-              style={{
-                fontFamily: brandTypography.families.mono.stack,
-                fontSize: 17,
-                fontWeight: 500,
-                color: brandColors.semantic.textSecondaryDark,
-                letterSpacing: "0.02em",
-              }}
-            >
-              {activeCapture.screenLabel}
-            </span>
+            {stepPath.length > 0 ? (
+              <TextReveal delay={2} duration={12} distance={6}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    fontFamily: brandTypography.families.mono.stack,
+                    fontSize: isLandscape ? 17 : 16,
+                    fontWeight: 600,
+                  }}
+                >
+                  {stepPath.map((node, idx) => {
+                    const isLast = idx === stepPath.length - 1;
+                    return (
+                      <React.Fragment key={`${node}-${idx}`}>
+                        <span
+                          style={{
+                            color: isLast
+                              ? brandColors.palette.lime.hex
+                              : brandColors.palette.softSand.hex,
+                          }}
+                        >
+                          {node}
+                        </span>
+                        {!isLast ? (
+                          <span style={{ color: brandColors.palette.adaptiveGreen.hex }}>→</span>
+                        ) : null}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </TextReveal>
+            ) : (
+              <span
+                style={{
+                  fontFamily: brandTypography.families.mono.stack,
+                  fontSize: 16,
+                  fontWeight: 500,
+                  color: brandColors.semantic.textSecondaryDark,
+                }}
+              >
+                {activeCapture.screenLabel}
+              </span>
+            )}
 
-            <span
-              style={{
-                fontFamily: brandTypography.families.mono.stack,
-                fontSize: 15,
-                fontWeight: 600,
-                color: brandColors.palette.adaptiveGreen.hex,
-                backgroundColor: "rgba(124, 179, 22, 0.14)",
-                padding: "3px 10px",
-                borderRadius: 6,
-              }}
-            >
-              DEMO
-            </span>
+            <span style={{ width: 42 }} />
           </div>
 
-          {/* Capture Viewport */}
+          {/* Unobstructed Native Capture Viewport */}
           <div
             style={{
               flex: 1,
               position: "relative",
               overflow: "hidden",
-              backgroundColor: "#121411",
+              backgroundColor: "#141614",
             }}
           >
             {captures.map((cap, idx) => {
+              const isVideo =
+                (cap.mediaType ?? (/\.(mp4|webm|mov)$/i.test(cap.src) ? "video" : "image")) ===
+                "video";
               const capStart = cap.startFrame ?? 0;
               const capEnd = cap.endFrame ?? durationFrames;
               const fadeIn =
                 idx === 0
                   ? 1
-                  : interpolate(frame, [capStart, capStart + 14], [0, 1], {
+                  : interpolate(frame, [capStart, capStart + 18], [0, 1], {
                       extrapolateLeft: "clamp",
                       extrapolateRight: "clamp",
                     });
               const fadeOut =
                 idx === captures.length - 1
                   ? 1
-                  : interpolate(frame, [capEnd - 12, capEnd], [1, 0], {
+                  : interpolate(frame, [capEnd - 6, capEnd], [1, 0], {
                       extrapolateLeft: "clamp",
                       extrapolateRight: "clamp",
                     });
               const layerOpacity = Math.min(fadeIn, fadeOut);
-              if (layerOpacity <= 0.005) return null;
+              if (isVideo && layerOpacity <= 0.005) return null;
+
+              const activeZoom = !isLandscape && cap.zoom9x16 ? cap.zoom9x16 : cap.zoom;
 
               return (
                 <div
@@ -223,32 +223,37 @@ export const TutorialScene: React.FC<TutorialSceneProps> = ({
                     position: "absolute",
                     inset: 0,
                     opacity: layerOpacity,
+                    zIndex: idx + 1,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    pointerEvents: "none",
                   }}
                 >
                   <SmartZoom
-                    focus={cap.zoom.focus}
-                    startScale={cap.zoom.startScale ?? 1.0}
-                    scale={cap.zoom.scale}
-                    driftScale={cap.zoom.driftScale ?? 0.04}
-                    duration={cap.zoom.duration ?? 45}
-                    delay={(cap.zoom.delay ?? 0) + capStart}
-                    easing={cap.zoom.easing ?? "easeInOut"}
-                    panTo={cap.zoom.panTo}
+                    focus={activeZoom.focus}
+                    startScale={activeZoom.startScale ?? 1.0}
+                    scale={activeZoom.scale}
+                    driftScale={activeZoom.driftScale ?? 0.02}
+                    duration={activeZoom.duration ?? 65}
+                    delay={(activeZoom.delay ?? 0) + capStart}
+                    easing={activeZoom.easing ?? "easeInOut"}
+                    panTo={activeZoom.panTo}
                     panStartFrame={
-                      cap.zoom.panStartFrame !== undefined
-                        ? cap.zoom.panStartFrame + capStart
+                      activeZoom.panStartFrame !== undefined
+                        ? activeZoom.panStartFrame + capStart
                         : undefined
                     }
-                    panDuration={cap.zoom.panDuration}
+                    panDuration={activeZoom.panDuration ?? 75}
+                    panSequence={activeZoom.panSequence?.map((step) => ({
+                      ...step,
+                      startFrame: step.startFrame + capStart,
+                    }))}
                     sceneDurationFrames={capEnd - capStart}
-                    viewportWidth={968}
-                    viewportHeight={stageHeight - 46}
+                    viewportWidth={viewportWidth}
+                    viewportHeight={viewportHeight}
                     contentAspectRatio={cap.aspectRatio}
                   >
-                    {/* Exact content-fitted box so normalized [0..1] highlight rects match pixels 1:1 */}
                     <div
                       style={{
                         position: "relative",
@@ -256,15 +261,30 @@ export const TutorialScene: React.FC<TutorialSceneProps> = ({
                         height: "100%",
                       }}
                     >
-                      <Img
-                        src={staticFile(cap.src)}
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "fill",
-                          display: "block",
-                        }}
-                      />
+                      {(cap.mediaType ?? (/\.(mp4|webm|mov)$/i.test(cap.src) ? "video" : "image")) === "video" ? (
+                        <Sequence from={capStart} durationInFrames={Math.max(1, capEnd - capStart)} layout="none">
+                          <OffthreadVideo
+                            src={staticFile(cap.src)}
+                            muted
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "contain",
+                              display: "block",
+                            }}
+                          />
+                        </Sequence>
+                      ) : (
+                        <Img
+                          src={staticFile(cap.src)}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "contain",
+                            display: "block",
+                          }}
+                        />
+                      )}
 
                       {cap.blurs?.map((b, bIdx) => (
                         <BackgroundBlur
@@ -286,9 +306,12 @@ export const TutorialScene: React.FC<TutorialSceneProps> = ({
                           borderRadius={s.borderRadius}
                           glowColor={s.glowColor}
                           padding={s.padding}
+                          showBorder={s.showBorder ?? true}
                           startFrame={(s.startFrame ?? 0) + capStart}
                           endFrame={(s.endFrame ?? durationFrames) + capStart}
                           enterDuration={s.enterDuration}
+                          arrow={s.arrow}
+                          arrowSize={s.arrowSize}
                         />
                       ))}
 
@@ -307,13 +330,14 @@ export const TutorialScene: React.FC<TutorialSceneProps> = ({
                           key={h.id ?? `hl-${hIdx}`}
                           rect={h.rect}
                           color={h.color}
-                          borderWidth={h.borderWidth}
-                          borderRadius={h.borderRadius}
-                          fillOpacity={h.fillOpacity}
+                          borderWidth={h.borderWidth ?? 4.5}
+                          borderRadius={h.borderRadius ?? 8}
+                          fillOpacity={0}
                           pulse={h.pulse}
                           startFrame={(h.startFrame ?? 0) + capStart}
                           endFrame={(h.endFrame ?? durationFrames) + capStart}
-                          badgeText={h.badgeText}
+                          arrow={h.arrow}
+                          arrowSize={h.arrowSize}
                         />
                       ))}
                     </div>
@@ -323,92 +347,6 @@ export const TutorialScene: React.FC<TutorialSceneProps> = ({
             })}
           </div>
         </div>
-
-        {/* Callouts Area (only occupies space while at least one callout is active) */}
-        {callouts.some(
-          (c, i) =>
-            frame >= (c.startFrame ?? 10 + i * 10) &&
-            frame <= (c.endFrame ?? durationFrames)
-        ) ? (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: calloutColumns === 2 ? "1fr 1fr" : "1fr",
-              gap: 14,
-              marginTop: 4,
-            }}
-          >
-            {callouts.map((c, i) => (
-              <CalloutLabel
-                key={c.id ?? `${c.label}-${i}`}
-                label={c.label}
-                value={c.value}
-                detail={c.detail}
-                accentColor={c.accentColor}
-                status={c.status}
-                startFrame={c.startFrame ?? 10 + i * 10}
-                endFrame={c.endFrame ?? durationFrames}
-                index={i}
-                compact={calloutColumns === 2 || callouts.length >= 4}
-              />
-            ))}
-          </div>
-        ) : null}
-
-        {/* Secondary Groups Chip List (e.g., Scene 6 other Flashboard sections) */}
-        {groupChips.some((chip) => frame >= chip.startFrame) ? (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
-            {groupChips.map((chip) => {
-              const appear = interpolate(frame, [chip.startFrame, chip.startFrame + 12], [0, 1], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              });
-              if (appear <= 0.01) return null;
-              const isHighlighted =
-                chip.activeUntil !== undefined &&
-                frame >= chip.startFrame &&
-                frame <= chip.activeUntil;
-
-              return (
-                <div
-                  key={chip.label}
-                  style={{
-                    opacity: appear,
-                    transform: `translateY(${((1 - appear) * 12).toFixed(1)}px)`,
-                    padding: "11px 20px",
-                    borderRadius: 12,
-                    backgroundColor: isHighlighted
-                      ? "rgba(42, 69, 24, 0.92)"
-                      : "rgba(31, 37, 29, 0.90)",
-                    border: `1.5px solid ${
-                      isHighlighted
-                        ? brandColors.palette.adaptiveGreen.hex
-                        : "rgba(250, 247, 232, 0.16)"
-                    }`,
-                    color: brandColors.palette.softSand.hex,
-                    fontSize: 21,
-                    fontWeight: 600,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                  }}
-                >
-                  <span
-                    style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: "50%",
-                      backgroundColor: isHighlighted
-                        ? brandColors.palette.lime.hex
-                        : brandColors.palette.adaptiveGreen.hex,
-                    }}
-                  />
-                  {chip.label}
-                </div>
-              );
-            })}
-          </div>
-        ) : null}
       </div>
     </SmoothTransition>
   );

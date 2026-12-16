@@ -18,7 +18,9 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
   bottomOffset = 158,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
+  const resolvedBottom = isLandscape ? 26 : bottomOffset;
   const currentSeconds = frame / fps;
 
   const activeCue = cues.find(
@@ -51,9 +53,9 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
     <div
       style={{
         position: "absolute",
-        left: 56,
-        right: 56,
-        bottom: bottomOffset,
+        left: isLandscape ? 64 : 56,
+        right: isLandscape ? 64 : 56,
+        bottom: resolvedBottom,
         display: "flex",
         justifyContent: "center",
         zIndex: 60,
@@ -62,12 +64,12 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
     >
       <div
         style={{
-          maxWidth: 968,
-          backgroundColor: "rgba(24, 24, 24, 0.90)",
-          border: "1.5px solid rgba(124, 179, 22, 0.45)",
-          borderRadius: 18,
-          padding: "20px 30px",
-          boxShadow: "0 14px 36px rgba(0, 0, 0, 0.48)",
+          maxWidth: isLandscape ? 1560 : 968,
+          backgroundColor: "rgba(19, 20, 24, 0.94)",
+          border: "1.5px solid rgba(124, 179, 22, 0.55)",
+          borderRadius: isLandscape ? 16 : 20,
+          padding: isLandscape ? "16px 38px" : "24px 34px",
+          boxShadow: "0 16px 40px rgba(0, 0, 0, 0.58)",
           opacity,
           transform: `translateY(${translateY.toFixed(2)}px)`,
           textAlign: "center",
@@ -76,9 +78,9 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
       >
         <div
           style={{
-            fontSize: 34,
+            fontSize: isLandscape ? 32 : 36,
             fontWeight: 600,
-            lineHeight: 1.28,
+            lineHeight: 1.3,
             letterSpacing: "-0.012em",
             color: brandColors.palette.softSand.hex,
           }}

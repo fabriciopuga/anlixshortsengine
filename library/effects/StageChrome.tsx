@@ -1,11 +1,10 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
-import { AnlixLogo } from "./AnlixLogo";
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import brandColors from "../../brand/colors.json";
 import brandTypography from "../../brand/typography.json";
 
 export interface StageChromeProps {
-  productLabel: string;
+  productLabel?: string;
   stepTag?: string;
   stepIndex?: number;
   totalSteps?: number;
@@ -13,97 +12,104 @@ export interface StageChromeProps {
 }
 
 /**
- * Persistent subtle institutional frame: top brand/product bar + thin global progress bar.
+ * Official Anlix Template Background & Minimal Step Chrome.
+ * Uses the official Anlix dot-matrix template background (with top-left 'anlix | INTELIGÊNCIA QUE ACELERA FUTUROS'
+ * on content scenes) without ever duplicating the Anlix logo.
  */
 export const StageChrome: React.FC<StageChromeProps> = ({
-  productLabel,
   stepTag,
   stepIndex,
   totalSteps,
   showHeader = true,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const globalProgress = Math.min(1, Math.max(0, frame / Math.max(1, durationInFrames - 1)));
+
+  const bgSrc = showHeader
+    ? isLandscape
+      ? "brand/anlix-template-bg-16x9.png"
+      : "brand/anlix-template-bg-9x16.png"
+    : isLandscape
+      ? "brand/anlix-template-bg-clean-16x9.png"
+      : "brand/anlix-template-bg-clean-9x16.png";
 
   return (
     <>
-      {/* Subtle ambient background architectural grid */}
-      <div
+      {/* Official Anlix Template Background (mandatory across all Shorts/videos) */}
+      <Img
+        src={staticFile(bgSrc)}
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage:
-            "radial-gradient(circle at 18% 12%, rgba(42, 69, 24, 0.42) 0%, rgba(24, 24, 24, 0) 52%), radial-gradient(circle at 86% 88%, rgba(124, 179, 22, 0.14) 0%, rgba(24, 24, 24, 0) 45%)",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
           pointerEvents: "none",
         }}
       />
 
-      {showHeader ? (
+      {/* Non-redundant step counter aligned top-right opposite the official top-left Anlix lockup */}
+      {showHeader && (stepIndex || stepTag) ? (
         <div
           style={{
             position: "absolute",
-            top: 54,
-            left: 56,
-            right: 56,
+            top: isLandscape ? 114 : 92,
+            right: isLandscape ? 72 : 48,
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
+            justifyContent: "flex-end",
             zIndex: 40,
-            fontFamily: brandTypography.families.body.stack,
+            fontFamily: brandTypography.families.mono.stack,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <AnlixLogo width={114} color={brandColors.palette.softSand.hex} accentColor={brandColors.palette.adaptiveGreen.hex} />
-            <div style={{ width: 1.5, height: 24, backgroundColor: "rgba(250, 247, 232, 0.22)" }} />
-            <span
-              style={{
-                fontSize: 19,
-                fontWeight: 600,
-                color: brandColors.palette.lime.hex,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}
-            >
-              {productLabel}
-            </span>
-          </div>
-
-          {stepTag ? (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                backgroundColor: "rgba(42, 69, 24, 0.65)",
-                border: "1px solid rgba(124, 179, 22, 0.4)",
-                borderRadius: 999,
-                padding: "8px 18px",
-              }}
-            >
-              {stepIndex && totalSteps ? (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              backgroundColor: "rgba(26, 36, 20, 0.85)",
+              border: "1px solid rgba(124, 179, 22, 0.50)",
+              borderRadius: 999,
+              padding: "8px 18px",
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+            }}
+          >
+            {stepIndex && totalSteps ? (
+              <>
                 <span
                   style={{
-                    fontFamily: brandTypography.families.mono.stack,
+                    fontSize: 15,
+                    fontWeight: 600,
+                    letterSpacing: "0.06em",
+                    color: brandColors.semantic.textSecondaryDark,
+                  }}
+                >
+                  ETAPA
+                </span>
+                <span
+                  style={{
                     fontSize: 17,
                     fontWeight: 700,
-                    color: brandColors.palette.adaptiveGreen.hex,
+                    color: brandColors.palette.lime.hex,
                   }}
                 >
                   {String(stepIndex).padStart(2, "0")}/{String(totalSteps).padStart(2, "0")}
                 </span>
-              ) : null}
+              </>
+            ) : (
               <span
                 style={{
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: 600,
                   color: brandColors.palette.softSand.hex,
                 }}
               >
                 {stepTag}
               </span>
-            </div>
-          ) : null}
+            )}
+          </div>
         </div>
       ) : null}
 
@@ -130,4 +136,3 @@ export const StageChrome: React.FC<StageChromeProps> = ({
     </>
   );
 };
-

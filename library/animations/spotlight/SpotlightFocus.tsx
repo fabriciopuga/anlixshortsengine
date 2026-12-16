@@ -1,7 +1,8 @@
 import React, { useId } from "react";
 import { useCurrentFrame } from "remotion";
 import { windowVisibility } from "../../../engine/composition/motion";
-import type { NormalizedRect } from "../../types";
+import { HighlightArrow } from "../highlight/HighlightBox";
+import type { ArrowDirection, NormalizedRect } from "../../types";
 import brandColors from "../../../brand/colors.json";
 
 export interface SpotlightFocusProps {
@@ -10,14 +11,18 @@ export interface SpotlightFocusProps {
   borderRadius?: number;
   glowColor?: string;
   padding?: number;
+  showBorder?: boolean;
   startFrame?: number;
   endFrame?: number;
   enterDuration?: number;
+  arrow?: ArrowDirection;
+  arrowSize?: number;
 }
 
 /**
  * ANIMATION-003: Spotlight Focus
- * Dims surrounding UI while keeping the target card/control crisp with a subtle institutional glow.
+ * Dims surrounding UI while keeping the target card/control crisp with an optional institutional glow.
+ * Set showBorder=false when highlighting inner elements individually so there are never 2 nested rings.
  */
 export const SpotlightFocus: React.FC<SpotlightFocusProps> = ({
   rect,
@@ -25,9 +30,12 @@ export const SpotlightFocus: React.FC<SpotlightFocusProps> = ({
   borderRadius = 12,
   glowColor = brandColors.palette.adaptiveGreen.hex,
   padding = 0.008,
+  showBorder = true,
   startFrame = 0,
   endFrame = 9999,
   enterDuration = 18,
+  arrow,
+  arrowSize = 36,
 }) => {
   const frame = useCurrentFrame();
   const maskId = useId().replace(/:/g, "");
@@ -82,20 +90,32 @@ export const SpotlightFocus: React.FC<SpotlightFocusProps> = ({
         />
       </svg>
 
-      {/* Subtle luminous outline around the spotlight window */}
-      <div
-        style={{
-          position: "absolute",
-          left: `${(x / 1000) * 100}%`,
-          top: `${(y / 1000) * 100}%`,
-          width: `${(w / 1000) * 100}%`,
-          height: `${(h / 1000) * 100}%`,
-          borderRadius,
-          border: `2.5px solid ${glowColor}`,
-          boxSizing: "border-box",
-          boxShadow: `0 0 ${(10 + pulse * 10).toFixed(1)}px rgba(124, 179, 22, ${(0.45 + pulse * 0.25).toFixed(2)})`,
-        }}
-      />
+      {/* High-contrast luminous outline around the spotlight window (disabled when inner HighlightBox is active) */}
+      {showBorder ? (
+        <div
+          style={{
+            position: "absolute",
+            left: `${(x / 1000) * 100}%`,
+            top: `${(y / 1000) * 100}%`,
+            width: `${(w / 1000) * 100}%`,
+            height: `${(h / 1000) * 100}%`,
+            borderRadius,
+            border: `4.5px solid ${glowColor}`,
+            boxSizing: "border-box",
+            boxShadow: `0 0 0 1.5px rgba(19, 20, 24, 0.72), 0 0 ${(14 + pulse * 10).toFixed(1)}px rgba(124, 179, 22, ${(0.62 + pulse * 0.25).toFixed(2)})`,
+          }}
+        >
+          {arrow ? (
+            <HighlightArrow
+              direction={arrow}
+              color={glowColor}
+              frame={frame}
+              startFrame={startFrame}
+              size={arrowSize}
+            />
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 };

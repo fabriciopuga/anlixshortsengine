@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { progressForWindow } from "../../../engine/composition/motion";
-import type { EasingName, NormalizedPoint } from "../../types";
+import type { EasingName, NormalizedPoint, SmartZoomPanStep } from "../../types";
 
 export interface SmartZoomProps {
   children: React.ReactNode;
@@ -17,6 +17,8 @@ export interface SmartZoomProps {
   panTo?: NormalizedPoint;
   panStartFrame?: number;
   panDuration?: number;
+  /** Optional multi-step camera pan waypoints */
+  panSequence?: SmartZoomPanStep[];
   /** Total scene frames used to compute subtle drift */
   sceneDurationFrames?: number;
   /** Viewport dimensions in px (used for exact camera framing & edge clamping) */
@@ -44,6 +46,7 @@ export const SmartZoom: React.FC<SmartZoomProps> = ({
   panTo,
   panStartFrame = 90,
   panDuration = 55,
+  panSequence,
   sceneDurationFrames = 240,
   viewportWidth = 968,
   viewportHeight = 560,
@@ -64,7 +67,13 @@ export const SmartZoom: React.FC<SmartZoomProps> = ({
   let focusX = focus.x;
   let focusY = focus.y;
 
-  if (panTo) {
+  if (panSequence && panSequence.length > 0) {
+    for (const step of panSequence) {
+      const p = progressForWindow(frame, fps, step.startFrame, step.duration ?? 45, "easeInOut");
+      focusX = focusX + (step.to.x - focusX) * p;
+      focusY = focusY + (step.to.y - focusY) * p;
+    }
+  } else if (panTo) {
     const panProgress = progressForWindow(frame, fps, panStartFrame, panDuration, "easeInOut");
     focusX = focus.x + (panTo.x - focus.x) * panProgress;
     focusY = focus.y + (panTo.y - focus.y) * panProgress;

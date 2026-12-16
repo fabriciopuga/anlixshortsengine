@@ -4,11 +4,14 @@
   "private": true,
   "description": "Biblioteca audiovisual reutilizável e motor de produção de Shorts técnicos da Universidade Anlix.",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
+    "start": "remotion studio src/index.ts --port 3000",
+    "studio": "remotion studio src/index.ts --port 3000",
     "build": "tsc --noEmit",
     "render:001": "node engine/rendering/render-project.mjs projects/001-flashman-quality-configuration/project.json",
     "render:001:preview": "node engine/rendering/render-project.mjs projects/001-flashman-quality-configuration/project.json --preview",
+    "render:001:16x9": "node engine/rendering/render-project.mjs projects/001-flashman-quality-configuration/project.json --format=16x9",
     "validate:001": "node engine/rendering/validate-output.mjs projects/001-flashman-quality-configuration/project.json",
+    "validate:001:16x9": "node engine/rendering/validate-output.mjs projects/001-flashman-quality-configuration/project.json --format=16x9",
     "sanitize:001": "python3 engine/screen-analysis/prepare_assets.py projects/001-flashman-quality-configuration/project.json"
   },
   "dependencies": {

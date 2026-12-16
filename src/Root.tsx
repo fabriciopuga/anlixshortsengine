@@ -11,6 +11,15 @@ const short001Props: ShortCompositionProps = {
   subtitles: subtitles001.cues as SubtitleCue[],
 };
 
+const short001LandscapeProps: ShortCompositionProps = {
+  timeline: {
+    ...(timeline001 as unknown as TimelineConfig),
+    width: 1920,
+    height: 1080,
+  },
+  subtitles: subtitles001.cues as SubtitleCue[],
+};
+
 export const RemotionRoot: React.FC = () => {
   const duration001Frames = Math.round(
     short001Props.timeline.durationSeconds * short001Props.timeline.fps
@@ -23,11 +32,19 @@ export const RemotionRoot: React.FC = () => {
         component={AnlixShortComposition}
         durationInFrames={duration001Frames}
         fps={short001Props.timeline.fps}
-        width={short001Props.timeline.width}
-        height={short001Props.timeline.height}
+        width={1080}
+        height={1920}
         defaultProps={short001Props}
+      />
+      <Composition
+        id="Short001FlashmanQuality16x9"
+        component={AnlixShortComposition}
+        durationInFrames={duration001Frames}
+        fps={short001LandscapeProps.timeline.fps}
+        width={1920}
+        height={1080}
+        defaultProps={short001LandscapeProps}
       />
     </>
   );
 };
-

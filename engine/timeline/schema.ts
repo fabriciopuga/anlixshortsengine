@@ -9,10 +9,8 @@ export interface IntroSceneData {
   type: "intro";
   startSeconds: number;
   endSeconds: number;
-  title: string;
-  subtitle: string;
-  eyebrow?: string;
-  category?: string;
+  /** Optional direct question/hook shown immediately below the official Chameleon + anlix logo */
+  title?: string;
 }
 
 export interface TutorialSceneData {
@@ -24,6 +22,7 @@ export interface TutorialSceneData {
   stepTag: string;
   stepIndex: number;
   totalSteps: number;
+  stepPath?: string[];
   sceneKicker?: string;
   sceneTitle: string;
   captures: CaptureLayerConfig[];
@@ -62,8 +61,6 @@ export interface OutroSceneData {
   startSeconds: number;
   endSeconds: number;
   lines: string[];
-  signature?: string;
-  tagline?: string;
   productsLabel?: string;
 }
 
@@ -82,7 +79,11 @@ export interface TimelineConfig {
   durationSeconds: number;
   audio?: {
     bedSrc?: string;
+    narrationSrc?: string;
+    narrationWindows?: Array<{ startSeconds: number; endSeconds: number }>;
     volume?: number;
+    duckedVolume?: number;
+    cueVolume?: number;
     enableTransitionCues?: boolean;
   };
   scenes: SceneDefinition[];

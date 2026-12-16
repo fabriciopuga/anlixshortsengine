@@ -1,5 +1,5 @@
-import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
+import React, { useEffect } from "react";
+import { AbsoluteFill, Sequence, prefetch, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
 import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsMono";
 import {
@@ -59,6 +59,26 @@ export const AnlixShortComposition: React.FC<ShortCompositionProps> = ({
           .map((s) => Math.round(s.startSeconds * fps))
       : [];
 
+  // Preload all scene captures & audio beds upfront so live Remotion Studio playback never hits black decode frames
+  useEffect(() => {
+    const urls = new Set<string>();
+    urls.add(timeline.audio?.bedSrc ?? "audio/anlix-official-background.mp3");
+    if (timeline.audio?.narrationSrc) urls.add(timeline.audio.narrationSrc);
+    for (const s of timeline.scenes) {
+      if (s.type === "tutorial") {
+        for (const cap of s.captures) {
+          urls.add(cap.src);
+        }
+      }
+    }
+    const handles = Array.from(urls).map((u) => prefetch(staticFile(u)));
+    return () => {
+      for (const h of handles) {
+        h.free();
+      }
+    };
+  }, [timeline]);
+
   return (
     <AbsoluteFill
       style={{
@@ -96,8 +116,12 @@ export const AnlixShortComposition: React.FC<ShortCompositionProps> = ({
       <SubtitleOverlay cues={subtitles} bottomOffset={150} />
 
       <AudioBed
-        bedSrc={timeline.audio?.bedSrc ?? "audio/anlix-corporate-bed.wav"}
-        volume={timeline.audio?.volume ?? 0.24}
+        bedSrc={timeline.audio?.bedSrc ?? "audio/anlix-official-background.mp3"}
+        narrationSrc={timeline.audio?.narrationSrc}
+        narrationWindows={timeline.audio?.narrationWindows}
+        volume={timeline.audio?.volume ?? 0.32}
+        duckedVolume={timeline.audio?.duckedVolume ?? 0.11}
+        cueVolume={timeline.audio?.cueVolume ?? 0.18}
         transitionFrames={transitionFrames}
       />
     </AbsoluteFill>
@@ -107,20 +131,13 @@ export const AnlixShortComposition: React.FC<ShortCompositionProps> = ({
 function renderScene(scene: SceneDefinition, durationFrames: number): React.ReactNode {
   switch (scene.type) {
     case "intro":
-      return (
-        <IntroScene
-          title={scene.title}
-          subtitle={scene.subtitle}
-          eyebrow={scene.eyebrow}
-          category={scene.category}
-          durationFrames={durationFrames}
-        />
-      );
+      return <IntroScene durationFrames={durationFrames} title={scene.title} />;
     case "tutorial":
       return (
         <TutorialScene
           sceneTitle={scene.sceneTitle}
           sceneKicker={scene.sceneKicker}
+          stepPath={scene.stepPath}
           durationFrames={durationFrames}
           captures={scene.captures}
           callouts={scene.callouts}
@@ -152,8 +169,6 @@ function renderScene(scene: SceneDefinition, durationFrames: number): React.Reac
       return (
         <OutroScene
           lines={scene.lines}
-          signature={scene.signature}
-          tagline={scene.tagline}
           productsLabel={scene.productsLabel}
           durationFrames={durationFrames}
         />
