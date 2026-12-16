@@ -12,9 +12,11 @@
       "targetDurationRangeSeconds": [45, 60],
       "codec": "h264",
       "pixelFormat": "yuv420p",
+      "imageFormat": "png",
+      "videoBitrate": "16M",
+      "videoBitrateRangeMbps": [12, 20],
       "audioCodec": "aac",
       "audioBitrate": "192k",
-      "crf": 18,
       "safeZones": {
         "top": 120,
         "bottom": 220,
@@ -33,6 +35,27 @@
       "pixelFormat": "yuv420p",
       "audioCodec": "aac",
       "crf": 24
+    },
+    "landscape-1080p": {
+      "label": "Widescreen 16:9 (Full HD)",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "aspectRatio": "16:9",
+      "maxDurationSeconds": 60,
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "imageFormat": "png",
+      "videoBitrate": "16M",
+      "videoBitrateRangeMbps": [12, 20],
+      "audioCodec": "aac",
+      "audioBitrate": "192k",
+      "safeZones": {
+        "top": 88,
+        "bottom": 120,
+        "left": 64,
+        "right": 64
+      }
     }
   }
 }

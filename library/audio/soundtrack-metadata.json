@@ -1,0 +1,12 @@
+{
+  "title": "Anlix University — Corporate Technology Bed",
+  "bpm": 90.0,
+  "key": "D Major (Dmaj9)",
+  "durationSeconds": 60.0,
+  "sampleRateHz": 48000,
+  "channels": 2,
+  "rmsDbfs": -16.34,
+  "truePeakDbfs": -4.41,
+  "clippingDetected": false,
+  "vocalPocketCarveHz": 2800
+}

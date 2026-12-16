@@ -1,6 +1,37 @@
 {
-  "version": "1.0.0",
-  "brand": "Universidade Anlix",
+  "version": "1.1.0",
+  "brand": "ANLIX",
+  "openingScreenStandard": {
+    "background": "anlix-template-bg-clean",
+    "allowedElements": ["single_lagarto_plus_anlix_logo"],
+    "forbidRedundantBrandNameText": true,
+    "forbiddenTexts": [
+      "duplicate_ANLIX_below_logo",
+      "Universidade Anlix",
+      "Conhecimento técnico para operação de provedores",
+      "Guia prático para operação de provedores",
+      "Tutorial técnico",
+      "any_slogan_or_subtitle"
+    ]
+  },
+  "contentScreenStandard": {
+    "background": "anlix-template-bg",
+    "forbidDuplicateHeaderLogo": true
+  },
+  "closingScreenStandard": {
+    "background": "anlix-template-bg-clean",
+    "heading": "Nossos Contatos!",
+    "contacts": [
+      "https://www.linkedin.com/company/anlix/",
+      "https://www.instagram.com/anlix.io/",
+      "https://www.anlix.io"
+    ],
+    "bottomRightSignature": "anlix / Inteligência que / acelera futuros."
+  },
+  "mandatoryProductNames": {
+    "flashman": "Manager (Flashman)",
+    "flashboard": "Relatórios (Flashboard)"
+  },
   "rules": {
     "maxDurationSeconds": 60,
     "minDurationSeconds": 15,
@@ -9,8 +40,34 @@
     "fps": 30,
     "maxStaticCaptureSeconds": 3.0,
     "forbidSimulatedCursorOnStaticCaptures": true,
+    "forbidAiRebuiltInterfaces": true,
+    "forbidSyntheticUiReplacement": true,
+    "forbidDoubleHighlightBorders": true,
+    "forbidMetricValueRecommendations": true,
+    "forbidOverlayTextOnRealUiFields": true,
+    "requireNativeOriginalCaptures": true,
+    "defaultAssetUpscaleFactor": 2.0,
     "requireUiFidelity": true,
     "requireSanitization": true,
+    "videoStandard": {
+      "imageFormat": "png",
+      "codec": "h264",
+      "fps": 30,
+      "minBitrateMbps": 12,
+      "targetBitrateMbps": 16,
+      "maxBitrateMbps": 20
+    },
+    "audioStandard": {
+      "minBpm": 85,
+      "targetBpm": 90,
+      "maxBpm": 95,
+      "hardMaxBpm": 100,
+      "autoDuckingOnNarration": true,
+      "forbidClipping": true,
+      "maxTruePeakDbfs": -1.0,
+      "audioCodec": "aac",
+      "audioBitrate": "192k"
+    },
     "forbiddenExposedData": [
       "passwords",
       "credentials",

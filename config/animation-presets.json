@@ -92,6 +92,15 @@
         "dimOpacity": 0.45,
         "enterDuration": 16
       }
+    },
+    "ANIMATION-009": {
+      "id": "click-indicator",
+      "name": "Click Indicator (Real Screen Recordings)",
+      "description": "Anel de clique + badge contextual ancorado às coordenadas reais de clique em gravações de tela.",
+      "defaults": {
+        "color": "#FF9215",
+        "durationFrames": 54
+      }
     }
   }
 }

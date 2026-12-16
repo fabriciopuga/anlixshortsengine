@@ -10,6 +10,7 @@ out/
 # Rendered heavy media outputs & unsanitized raw captures (never commit unsanitized raw screens!)
 *.tmp.mp4
 projects/*/assets/raw/
+projects/*/assets/analysis/
 projects/*/output/*-draft.mp4
 projects/*/output/frames/
 projects/*/output/preview-frames/
